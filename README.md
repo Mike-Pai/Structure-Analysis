@@ -40,7 +40,7 @@ open ios/StructureAnalysis.xcodeproj
 | `fixtures` | 三份核心共用的 70 個測試案例 |
 | `docs` | [優化報告](docs/優化報告.md)、[審查明細](docs/審查明細.md)、[計算核心規格](docs/計算核心規格.md) |
 | `legacy` | 2019 年的 Android 原型，只做保存，無法建置 |
-| `report` | 原專案的成果報告與海報 |
+| `report` | 原專案的成果報告（拿掉封面與評語兩頁）與海報 |
 
 ## 測試
 
