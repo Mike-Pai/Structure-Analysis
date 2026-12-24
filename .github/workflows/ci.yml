@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference:
+    name: 參考解與測試基準
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: 測試參考解
+        working-directory: tools/reference
+        run: python3 -m unittest test_reference
+      - name: 確認 fixtures 是最新的
+        run: python3 tools/reference/generate_fixtures.py --check
+
+  java:
+    name: Java 核心
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 測試
+        working-directory: android
+        run: ./gradlew test
+
+  ios:
+    name: Swift 核心與 App
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 檢查格式
+        working-directory: ios
+        run: xcrun swift-format lint --strict -r StructureAnalysis StructureAnalysisTests StructureAnalysisUITests StructureKit/Sources StructureKit/Tests StructureKit/Package.swift
+
+      - name: 測試 StructureKit
+        working-directory: ios/StructureKit
+        run: swift test
+
+      - name: 挑選可用的 iPhone 模擬器
+        id: simulator
+        run: |
+          udid=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty')
+          if [ -z "$udid" ]; then
+            echo "找不到可用的 iPhone 模擬器" >&2
+            exit 1
+          fi
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: 建置 App 並執行單元測試
+        working-directory: ios
+        run: |
+          xcodebuild test \
+            -project StructureAnalysis.xcodeproj \
+            -scheme StructureAnalysis \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -only-testing:StructureAnalysisTests \
+            CODE_SIGNING_ALLOWED=NO
