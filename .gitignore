@@ -63,3 +63,21 @@ fastlane/Preview.html
 fastlane/screenshots
 fastlane/test_output
 fastlane/readme.md
+
+# Xcode / Swift
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcresult
+
+# Python
+__pycache__/
+*.pyc
+
+# 簽章金鑰
+*.jks
+*.keystore
+
+# macOS
+.DS_Store

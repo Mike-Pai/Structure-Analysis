@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# 本機設定（Android SDK 路徑等），不可提交
+local.properties
+
+# Kotlin 編譯器的暫存
+.kotlin/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 簽章金鑰
+*.jks
+*.keystore
+
+# macOS
+.DS_Store

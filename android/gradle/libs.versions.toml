@@ -1,0 +1,21 @@
+# 版本目錄：所有模組共用的版本與相依座標都集中在這裡。
+# 版本於 2026-12-24 查證：
+#   Gradle  9.9.4 — https://services.gradle.org/versions/current（版本寫在 gradle/wrapper/gradle-wrapper.properties）
+#   JUnit   6.1.3 — https://repo.maven.apache.org/maven2/org/junit/junit-bom/maven-metadata.xml（6.2.0-M1 是里程碑版，不採用）
+#   Jackson 3.3.1 — https://repo.maven.apache.org/maven2/tools/jackson/core/jackson-databind/maven-metadata.xml
+
+[versions]
+# 編譯與執行測試用的 JDK（toolchain）。
+jdk = "21"
+# 產生的位元碼與可用 API 的等級（javac --release）；維持 17 讓之後的 Android 模組可以使用。
+javaRelease = "17"
+junit = "6.1.3"
+jackson = "3.3.1"
+
+[libraries]
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+# 以下兩個的版本由 junit-bom 決定。
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+# 只有測試使用：讀取共用測試基準（fixtures/cases.json）。
+jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }

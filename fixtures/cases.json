@@ -1,0 +1,8438 @@
+{
+  "version": 1,
+  "units": "m, kN, kN·m, GPa, cm², cm⁴; displacements in m, rotations in rad",
+  "cases": [
+    {
+      "id": "truss-poster-3-4-5",
+      "title": "海報範例：3 m × 4 m 三角桁架，C 點受 10 kN 向下（CB 拉力 12.5、CA 壓力 7.5）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 3,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0001125,
+            "uy": -0.000475,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -7.5,
+            "ry": 0.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 7.5,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": -7.5,
+            "stress": -7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": 12.5,
+            "stress": 12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-triangle-pin-roller",
+      "title": "簡單三角桁架：pin 加 rollerX，頂點同時受垂直與水平力",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000225,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.000320833333333,
+            "uy": -0.00031875,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -6.0,
+            "ry": 2.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 7.5,
+            "stress": 7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -2.5,
+            "stress": -2.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -12.5,
+            "stress": -12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-warren-symmetric",
+      "title": "對稱 Warren 桁架（7 支桿件）：上弦與下弦中點受對稱垂直載重",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 5,
+            "x": 9,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 4,
+            "end": 5,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 1,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 4,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 6,
+            "start": 2,
+            "end": 5,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 7,
+            "start": 5,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 5,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -30,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0007875,
+            "uy": -0.0033875,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.001575,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.00135,
+            "uy": -0.0023796875,
+            "rz": 0.0
+          },
+          {
+            "node": 5,
+            "ux": 0.000225,
+            "uy": -0.0023796875,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 35.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 35.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 26.25,
+            "stress": 26.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 6.0,
+            "axial": 26.25,
+            "stress": 26.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 6.0,
+            "axial": -37.5,
+            "stress": -37.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 4,
+            "length": 5.0,
+            "axial": -43.75,
+            "stress": -43.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 5,
+            "length": 5.0,
+            "axial": 18.75,
+            "stress": 18.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 6,
+            "length": 5.0,
+            "axial": 18.75,
+            "stress": 18.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 7,
+            "length": 5.0,
+            "axial": -43.75,
+            "stress": -43.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-pratt-asymmetric",
+      "title": "Pratt 桁架（13 支桿件）：不對稱垂直載重加上弦水平力，含一支零力桿",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 9,
+            "y": 0
+          },
+          {
+            "id": 5,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "id": 6,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 7,
+            "x": 6,
+            "y": 4
+          },
+          {
+            "id": 8,
+            "x": 9,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 6,
+            "end": 7,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 6,
+            "start": 7,
+            "end": 8,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 7,
+            "start": 1,
+            "end": 6,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 8,
+            "start": 5,
+            "end": 8,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 9,
+            "start": 2,
+            "end": 6,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 10,
+            "start": 3,
+            "end": 7,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 11,
+            "start": 4,
+            "end": 8,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 12,
+            "start": 6,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 13,
+            "start": 8,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 5,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -12,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -24,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -36,
+            "m": 0
+          },
+          {
+            "node": 6,
+            "fx": 9,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.00043875,
+            "uy": -0.0025509375,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0008775,
+            "uy": -0.003495,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.00138375,
+            "uy": -0.0035503125,
+            "rz": 0.0
+          },
+          {
+            "node": 5,
+            "ux": 0.00189,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 6,
+            "ux": 0.001675,
+            "uy": -0.0023109375,
+            "rz": 0.0
+          },
+          {
+            "node": 7,
+            "ux": 0.0010675,
+            "uy": -0.003495,
+            "rz": 0.0
+          },
+          {
+            "node": 8,
+            "ux": 0.00046,
+            "uy": -0.0028303125,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -9.0,
+            "ry": 27.0,
+            "mz": 0.0
+          },
+          {
+            "node": 5,
+            "rx": 0.0,
+            "ry": 45.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 29.25,
+            "stress": 29.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 29.25,
+            "stress": 29.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 3.0,
+            "axial": 33.75,
+            "stress": 33.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 4,
+            "length": 3.0,
+            "axial": 33.75,
+            "stress": 33.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 5,
+            "length": 3.0,
+            "axial": -40.5,
+            "stress": -40.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 6,
+            "length": 3.0,
+            "axial": -40.5,
+            "stress": -40.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 7,
+            "length": 5.0,
+            "axial": -33.75,
+            "stress": -33.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 8,
+            "length": 5.0,
+            "axial": -56.25,
+            "stress": -56.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 9,
+            "length": 4.0,
+            "axial": 12.0,
+            "stress": 12.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 10,
+            "length": 4.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 11,
+            "length": 4.0,
+            "axial": 36.0,
+            "stress": 36.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 12,
+            "length": 5.0,
+            "axial": 18.75,
+            "stress": 18.75,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 13,
+            "length": 5.0,
+            "axial": 11.25,
+            "stress": 11.25,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-indeterminate-three-bar",
+      "title": "靜不定三桿桁架：三支桿件的 E、A 各不相同，軸力分配取決於 EA",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": -3,
+            "y": 4
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 4,
+            "E": 70,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 5,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 4,
+            "fx": 5,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.000117191685417,
+            "uy": -0.000257152041144,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -6.62487945998,
+            "ry": 8.83317261331,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 9.00032144005,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 1.62487945998,
+            "ry": 2.16650594664,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 5.0,
+            "axial": 11.0414657666,
+            "stress": 11.0414657666,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 4.0,
+            "axial": 9.00032144005,
+            "stress": 4.50016072003,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": 2.7081324333,
+            "stress": 5.4162648666,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-indeterminate-braced-square",
+      "title": "靜不定交叉斜撐方框：兩支斜撐都在，各桿 E、A 不同",
+      "source": "reference",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": 4,
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 12,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 1,
+            "E": 200,
+            "A": 12,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 1,
+            "end": 3,
+            "E": 70,
+            "A": 8,
+            "I": 1000
+          },
+          {
+            "id": 6,
+            "start": 2,
+            "end": 4,
+            "E": 200,
+            "A": 6,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 15,
+            "fy": -10,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -25,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000195320140367,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.000860740266172,
+            "uy": -0.000174068684203,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.000665420125805,
+            "uy": -0.000220943684203,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -15.0,
+            "ry": 13.75,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 21.25,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 4.0,
+            "axial": 9.76600701835,
+            "stress": 9.76600701835,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": -13.9254947362,
+            "stress": -11.6045789469,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 4.0,
+            "axial": 9.76600701835,
+            "stress": 9.76600701835,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 4,
+            "length": 3.0,
+            "axial": -17.6754947362,
+            "stress": -14.7295789469,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 5,
+            "length": 5.0,
+            "axial": 6.54249122706,
+            "stress": 8.17811403383,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 6,
+            "length": 5.0,
+            "axial": -12.2075087729,
+            "stress": -20.3458479549,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-indeterminate-braced-frame",
+      "title": "兩層兩跨的交叉斜撐構架（9 個節點、20 支桿件）：id 不連續、節點順序打亂",
+      "source": "reference",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 22,
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": 31,
+            "x": 0,
+            "y": 6
+          },
+          {
+            "id": 13,
+            "x": 8,
+            "y": 0
+          },
+          {
+            "id": 11,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 33,
+            "x": 8,
+            "y": 6
+          },
+          {
+            "id": 21,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "id": 12,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 32,
+            "x": 4,
+            "y": 6
+          },
+          {
+            "id": 23,
+            "x": 8,
+            "y": 3
+          }
+        ],
+        "members": [
+          {
+            "id": 101,
+            "start": 11,
+            "end": 21,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 102,
+            "start": 21,
+            "end": 31,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 103,
+            "start": 12,
+            "end": 22,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 104,
+            "start": 22,
+            "end": 32,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 105,
+            "start": 13,
+            "end": 23,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 106,
+            "start": 23,
+            "end": 33,
+            "E": 200,
+            "A": 30,
+            "I": 1000
+          },
+          {
+            "id": 201,
+            "start": 11,
+            "end": 12,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 202,
+            "start": 12,
+            "end": 13,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 203,
+            "start": 21,
+            "end": 22,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 204,
+            "start": 22,
+            "end": 23,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 205,
+            "start": 31,
+            "end": 32,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 206,
+            "start": 32,
+            "end": 33,
+            "E": 200,
+            "A": 20,
+            "I": 1000
+          },
+          {
+            "id": 301,
+            "start": 11,
+            "end": 22,
+            "E": 200,
+            "A": 8,
+            "I": 1000
+          },
+          {
+            "id": 302,
+            "start": 12,
+            "end": 23,
+            "E": 200,
+            "A": 8,
+            "I": 1000
+          },
+          {
+            "id": 303,
+            "start": 21,
+            "end": 32,
+            "E": 200,
+            "A": 8,
+            "I": 1000
+          },
+          {
+            "id": 304,
+            "start": 22,
+            "end": 33,
+            "E": 200,
+            "A": 8,
+            "I": 1000
+          },
+          {
+            "id": 401,
+            "start": 21,
+            "end": 12,
+            "E": 70,
+            "A": 12,
+            "I": 1000
+          },
+          {
+            "id": 402,
+            "start": 22,
+            "end": 13,
+            "E": 70,
+            "A": 12,
+            "I": 1000
+          },
+          {
+            "id": 403,
+            "start": 31,
+            "end": 22,
+            "E": 70,
+            "A": 12,
+            "I": 1000
+          },
+          {
+            "id": 404,
+            "start": 32,
+            "end": 23,
+            "E": 70,
+            "A": 12,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 11,
+            "type": "pin"
+          },
+          {
+            "node": 12,
+            "type": "rollerX"
+          },
+          {
+            "node": 13,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 31,
+            "fx": 20,
+            "fy": 0,
+            "m": 0
+          },
+          {
+            "node": 32,
+            "fx": 0,
+            "fy": -40,
+            "m": 0
+          },
+          {
+            "node": 33,
+            "fx": 10,
+            "fy": -15,
+            "m": 0
+          },
+          {
+            "node": 23,
+            "fx": 12,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 22,
+            "ux": 0.000776191797632,
+            "uy": -0.000187941093168,
+            "rz": 0.0
+          },
+          {
+            "node": 31,
+            "ux": 0.00153605733813,
+            "uy": 9.15343432385e-05,
+            "rz": 0.0
+          },
+          {
+            "node": 13,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 11,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 33,
+            "ux": 0.00138793475075,
+            "uy": -0.000305118994793,
+            "rz": 0.0
+          },
+          {
+            "node": 21,
+            "ux": 0.000768458514366,
+            "uy": 6.93479018425e-05,
+            "rz": 0.0
+          },
+          {
+            "node": 12,
+            "ux": 9.56459799605e-05,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 32,
+            "ux": 0.00139522118185,
+            "uy": -0.000382121425451,
+            "rz": 0.0
+          },
+          {
+            "node": 23,
+            "ux": 0.000846182846146,
+            "uy": -0.000189886583128,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 13,
+            "rx": -19.4257691795,
+            "ry": 45.3731950132,
+            "mz": 0.0
+          },
+          {
+            "node": 11,
+            "rx": -22.5742308205,
+            "ry": -23.6268049868,
+            "mz": 0.0
+          },
+          {
+            "node": 12,
+            "rx": 0.0,
+            "ry": 33.2536099737,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 101,
+            "length": 3.0,
+            "axial": 13.8695803685,
+            "stress": 4.62319345616,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 102,
+            "length": 3.0,
+            "axial": 4.4372882792,
+            "stress": 1.47909609307,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 103,
+            "length": 3.0,
+            "axial": -37.5882186335,
+            "stress": -12.5294062112,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 104,
+            "length": 3.0,
+            "axial": -38.8360664567,
+            "stress": -12.9453554856,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 105,
+            "length": 3.0,
+            "axial": -37.9773166256,
+            "stress": -12.6591055419,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 106,
+            "length": 3.0,
+            "axial": -23.0464823331,
+            "stress": -7.6821607777,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 201,
+            "length": 4.0,
+            "axial": 9.56459799605,
+            "stress": 4.78229899803,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 202,
+            "length": 4.0,
+            "axial": -9.56459799605,
+            "stress": -4.78229899803,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 203,
+            "length": 4.0,
+            "axial": 0.773328326561,
+            "stress": 0.386664163281,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 204,
+            "length": 4.0,
+            "axial": 6.99910485139,
+            "stress": 3.4995524257,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 205,
+            "length": 4.0,
+            "axial": -14.0836156277,
+            "stress": -7.04180781387,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 206,
+            "length": 4.0,
+            "axial": -0.728643110797,
+            "stress": -0.364321555398,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 301,
+            "length": 5.0,
+            "axial": 16.2620410306,
+            "stress": 20.3275512882,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 302,
+            "length": 5.0,
+            "axial": 15.5679213783,
+            "stress": 19.4599017229,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 303,
+            "length": 5.0,
+            "axial": 7.37691320364,
+            "stress": 9.22114150455,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 304,
+            "length": 5.0,
+            "axial": 13.4108038885,
+            "stress": 16.7635048606,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 401,
+            "length": 5.0,
+            "axial": -8.34357361184,
+            "stress": -6.95297800987,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 402,
+            "length": 5.0,
+            "axial": -12.3264639793,
+            "stress": -10.2720533161,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 403,
+            "length": 5.0,
+            "axial": -7.39548046533,
+            "stress": -6.16290038778,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 404,
+            "length": 5.0,
+            "axial": -9.31680244253,
+            "stress": -7.76400203544,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-noncontiguous-ids",
+      "title": "節點與桿件 id 不連續、不從 1 開始，陣列順序與 id 大小順序不同",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 40,
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": 7,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 19,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 30,
+            "start": 7,
+            "end": 19,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 19,
+            "end": 40,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 12,
+            "start": 40,
+            "end": 7,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 19,
+            "type": "rollerX"
+          },
+          {
+            "node": 7,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 40,
+            "fx": 8,
+            "fy": -6,
+            "m": 0
+          },
+          {
+            "node": 19,
+            "fx": 4,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 40,
+            "ux": 0.0004475,
+            "uy": -0.00018,
+            "rz": 0.0
+          },
+          {
+            "node": 7,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 19,
+            "ux": 8e-05,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 7,
+            "rx": -12.0,
+            "ry": -6.0,
+            "mz": 0.0
+          },
+          {
+            "node": 19,
+            "rx": 0.0,
+            "ry": 12.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 30,
+            "length": 4.0,
+            "axial": 4.0,
+            "stress": 4.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 5,
+            "length": 3.0,
+            "axial": -12.0,
+            "stress": -12.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 12,
+            "length": 5.0,
+            "axial": 10.0,
+            "stress": 10.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-support-mid-array",
+      "title": "支承位在節點陣列中間（頭尾都是自由節點）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 4,
+            "y": 3
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 1,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 2,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 2,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 1,
+            "fx": 10,
+            "fy": -5,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0009,
+            "uy": -7.5e-05,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.00012,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.0007,
+            "uy": -0.0004125,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 2,
+            "rx": -16.0,
+            "ry": -2.5,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 27.5,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 4.0,
+            "axial": 6.0,
+            "stress": 6.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": -5.0,
+            "stress": -5.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 4.0,
+            "axial": -10.0,
+            "stress": -10.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 4,
+            "length": 3.0,
+            "axial": -27.5,
+            "stress": -27.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 5,
+            "length": 5.0,
+            "axial": 12.5,
+            "stress": 12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-zero-diagonal-first-dof",
+      "title": "第一個自由度的對角剛度為 0：直接對未分割的 K 做不選主元的 LU 會遇到零主元，但結構穩定",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 2,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 4,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 5,
+            "fy": 0,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 4,
+            "fy": -9,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000945,
+            "uy": 0.00024,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.001005,
+            "uy": -0.00018,
+            "rz": 0.0
+          },
+          {
+            "node": 4,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": -12.0,
+            "mz": 0.0
+          },
+          {
+            "node": 4,
+            "rx": -9.0,
+            "ry": 21.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 4.0,
+            "axial": 12.0,
+            "stress": 12.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 4.0,
+            "stress": 4.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 4.0,
+            "axial": -9.0,
+            "stress": -9.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 4,
+            "length": 5.0,
+            "axial": -15.0,
+            "stress": -15.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-roller-y",
+      "title": "rollerY 支承：拘束 ux、可沿 y 滑動",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 3
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerY"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -9,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.000135,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": -0.00024,
+            "uy": -0.00108,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 12.0,
+            "ry": 9.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": -12.0,
+            "ry": 0.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": -9.0,
+            "stress": -9.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 4.0,
+            "axial": -12.0,
+            "stress": -12.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": 15.0,
+            "stress": 15.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-load-on-restrained-dof",
+      "title": "載重直接作用在受拘束的自由度上：反力必須扣掉外力（R = K·D − F）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 1,
+            "fx": 7,
+            "fy": -4,
+            "m": 0
+          },
+          {
+            "node": 2,
+            "fx": -3,
+            "fy": -5,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000135,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.000275833333333,
+            "uy": -0.000285,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -10.0,
+            "ry": 6.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 15.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 4.5,
+            "stress": 4.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -2.5,
+            "stress": -2.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -12.5,
+            "stress": -12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-fixed-as-pin",
+      "title": "桁架上的 fixed 支承等同 pin（mz 為 0）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 3,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 2,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -8,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.00018,
+            "uy": -0.0004475,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -12.0,
+            "ry": 0.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 6.0,
+            "ry": 8.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": -12.0,
+            "stress": -12.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": 10.0,
+            "stress": 10.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-no-loads",
+      "title": "沒有載重（loads 為空陣列）：照樣求解，結果全為 0，警告 noLoads",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": []
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ],
+        "warnings": [
+          "noLoads"
+        ]
+      }
+    },
+    {
+      "id": "truss-unconnected-node",
+      "title": "有未連接節點：它身上的支承與載重都被忽略，不出現在位移與反力中",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 10,
+            "y": 2
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          },
+          {
+            "node": 4,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 3,
+            "fy": -12,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 50,
+            "fy": -50,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.00018,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.000194166666667,
+            "uy": -0.000301875,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -3.0,
+            "ry": 4.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 8.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 6.0,
+            "stress": 6.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -5.0,
+            "stress": -5.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -10.0,
+            "stress": -10.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ],
+        "warnings": [
+          "unconnectedNode"
+        ]
+      }
+    },
+    {
+      "id": "truss-multiple-loads-same-node",
+      "title": "同一節點有兩筆載重：相加後計算（結果與單筆 (6, −12) 相同）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 2,
+            "fy": -5,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 4,
+            "fy": -7,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000225,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.000320833333333,
+            "uy": -0.00031875,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -6.0,
+            "ry": 2.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 7.5,
+            "stress": 7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -2.5,
+            "stress": -2.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -12.5,
+            "stress": -12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-default-properties",
+      "title": "省略 E、A、I 與載重的 fx、m：使用預設值 E = 200、A = 10，載重分量為 0",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fy": -12
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.000135,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 6.75e-05,
+            "uy": -0.000285,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 6.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 6.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 4.5,
+            "stress": 4.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -7.5,
+            "stress": -7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -7.5,
+            "stress": -7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-irrelevant-fields-ignored",
+      "title": "桁架忽略 I（即使 ≤ 0）與載重的 m：結果與海報範例相同",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 3,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 0
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": -5
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -10,
+            "m": 99
+          },
+          {
+            "node": 1,
+            "fx": 0,
+            "fy": 0,
+            "m": -40
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0001125,
+            "uy": -0.000475,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -7.5,
+            "ry": 0.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 7.5,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": -7.5,
+            "stress": -7.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": 12.5,
+            "stress": 12.5,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-stiffness-contrast",
+      "title": "桿件 EA 相差一萬倍：軸力與一般三角桁架相同，位移需要倍精度才算得準",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 500,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 500,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 10,
+            "A": 1,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 4.5e-06,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0520845416667,
+            "uy": -0.03906496875,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": -6.0,
+            "ry": 2.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 6.0,
+            "axial": 7.5,
+            "stress": 0.15,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 5.0,
+            "axial": -2.5,
+            "stress": -0.05,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 3,
+            "length": 5.0,
+            "axial": -12.5,
+            "stress": -125.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "truss-unstable-rectangle-mechanism",
+      "title": "不穩定：缺斜桿的矩形機構（拘束數足夠，但會剪切變形）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 3
+          },
+          {
+            "id": 4,
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 4,
+            "fx": 10,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "truss-unstable-collinear",
+      "title": "不穩定：所有節點共線，中間節點受垂直於軸線的力",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "truss-unstable-supports-collinear",
+      "title": "不穩定：pin 與 rollerY 在同一條水平線上，反力共線，整體可繞 pin 轉動",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 2,
+            "y": 3
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerY"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 5,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "truss-unstable-parallel-rollers",
+      "title": "不穩定：三個支承都是 rollerX，反力互相平行，整體可水平滑動",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "rollerX"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 5,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "truss-invalid-no-nodes",
+      "title": "驗證錯誤 noNodes：沒有任何節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [],
+        "members": [],
+        "supports": [],
+        "loads": []
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "noNodes"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-no-members",
+      "title": "驗證錯誤 noMembers：有節點與支承但沒有桿件",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "noMembers"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-zero-length-member",
+      "title": "驗證錯誤 zeroLengthMember：桿件兩端是同一個節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 3,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "zeroLengthMember"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-duplicate-member",
+      "title": "驗證錯誤 duplicateMember：兩支桿件連接同一對節點（方向相反）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 2,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "duplicateMember"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-coincident-nodes",
+      "title": "驗證錯誤 coincidentNodes：兩個不同節點在同一個位置",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 1,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 2,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "coincidentNodes"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-zero-length-coincident-ends",
+      "title": "驗證錯誤 zeroLengthMember 與 coincidentNodes：桿件連接兩個位置相同的節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "zeroLengthMember",
+          "coincidentNodes"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-missing-node-member",
+      "title": "驗證錯誤 missingNode：桿件參照不存在的節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 99,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "missingNode"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-missing-node-support",
+      "title": "驗證錯誤 missingNode：支承參照不存在的節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          },
+          {
+            "node": 99,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "missingNode"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-missing-node-load",
+      "title": "驗證錯誤 missingNode：載重參照不存在的節點",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          },
+          {
+            "node": 99,
+            "fx": 0,
+            "fy": -5,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "missingNode"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-non-positive-area",
+      "title": "驗證錯誤 nonPositiveProperty：桁架桿件的 A 為 0",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 0,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "nonPositiveProperty"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-negative-modulus",
+      "title": "驗證錯誤 nonPositiveProperty：桁架桿件的 E 為負值",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": -200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "nonPositiveProperty"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-no-supports",
+      "title": "驗證錯誤 noSupports：沒有任何支承",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "noSupports"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-supports-on-unconnected-node",
+      "title": "驗證錯誤 noSupports：唯一的支承在未連接節點上，不算有效支承",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 4,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "noSupports"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-insufficient-restraints",
+      "title": "驗證錯誤 insufficientRestraints：桁架只有一個 pin（2 個拘束，少於 3）",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "insufficientRestraints"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-restraints-on-unconnected-node",
+      "title": "驗證錯誤 insufficientRestraints：未連接節點上的 pin 不計入拘束數",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 4,
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 4,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "insufficientRestraints"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-duplicate-support",
+      "title": "驗證錯誤 duplicateSupport：同一節點有兩筆支承",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          },
+          {
+            "node": 1,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "duplicateSupport"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-duplicate-node-id",
+      "title": "驗證錯誤 duplicateNodeID：兩個節點用同一個 id",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          },
+          {
+            "id": 3,
+            "x": 9,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "duplicateNodeID"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-duplicate-member-id",
+      "title": "驗證錯誤 duplicateMemberID：兩支桿件用同一個 id",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "duplicateMemberID"
+        ]
+      }
+    },
+    {
+      "id": "truss-invalid-multiple-errors",
+      "title": "多個驗證錯誤同時存在：全部都要回報，不能只報第一個",
+      "source": "analytic",
+      "model": {
+        "kind": "truss",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 4
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 0,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 3,
+            "end": 1,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 6,
+            "fy": -12,
+            "m": 0
+          },
+          {
+            "node": 99,
+            "fx": 0,
+            "fy": -5,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "missingNode",
+          "duplicateMember",
+          "nonPositiveProperty"
+        ]
+      }
+    },
+    {
+      "id": "beam-cantilever-tip-load",
+      "title": "懸臂梁端點集中力：端點位移 PL³/3EI、轉角 PL²/2EI",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": -0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 30.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": -30.0,
+            "shearEnd": 10.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-cantilever-tip-moment",
+      "title": "懸臂梁端點彎矩：端點轉角 ML/EI、位移 ML²/2EI，全梁彎矩為常數",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": 0,
+            "m": 12
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.027,
+            "rz": 0.018
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": -12.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 12.0,
+            "shearEnd": 0.0,
+            "momentEnd": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-simple-midpoint-load",
+      "title": "簡支梁中點集中力：中點位移 PL³/48EI、端點轉角 PL²/16EI、中點彎矩 PL/4",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.0225
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": 0.0,
+            "shearEnd": 10.0,
+            "momentEnd": 30.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -10.0,
+            "momentStart": 30.0,
+            "shearEnd": -10.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-simple-offcenter-load",
+      "title": "簡支梁非中點集中力（a = 2 m、b = 3 m）：載重點位移 Pa²b²/3EIL",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1500
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1500
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -15,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.008
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.012,
+            "rz": -0.002
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.007
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 9.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 6.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 9.0,
+            "momentStart": 0.0,
+            "shearEnd": 9.0,
+            "momentEnd": 18.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -6.0,
+            "momentStart": 18.0,
+            "shearEnd": -6.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-fixed-fixed-midpoint-load",
+      "title": "兩端固定梁中點集中力：中點位移 PL³/192EI、端彎矩 PL/8",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 3,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -16,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.00266666666667,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 8.0,
+            "mz": 8.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 8.0,
+            "mz": -8.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 8.0,
+            "momentStart": -8.0,
+            "shearEnd": 8.0,
+            "momentEnd": 8.0
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -8.0,
+            "momentStart": 8.0,
+            "shearEnd": -8.0,
+            "momentEnd": -8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-propped-cantilever",
+      "title": "一端固定一端滾支（propped cantilever），距固定端 3 m 處受集中力",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.01224,
+            "rz": 0.00036
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.009
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 11.36,
+            "mz": 16.8
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 8.64,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 11.36,
+            "momentStart": -16.8,
+            "shearEnd": 11.36,
+            "momentEnd": 17.28
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -8.64,
+            "momentStart": 17.28,
+            "shearEnd": -8.64,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-continuous-two-span",
+      "title": "兩跨連續梁（4 m 與 6 m），各跨中點受集中力",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "id": 5,
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          },
+          {
+            "node": 5,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -24,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -12,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.0069
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.00835,
+            "rz": 0.001275
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0018
+          },
+          {
+            "node": 4,
+            "ux": 0.0,
+            "uy": -0.0097875,
+            "rz": -0.0019125
+          },
+          {
+            "node": 5,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00585
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 8.175,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 24.375,
+            "mz": 0.0
+          },
+          {
+            "node": 5,
+            "rx": 0.0,
+            "ry": 3.45,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 8.175,
+            "momentStart": 0.0,
+            "shearEnd": 8.175,
+            "momentEnd": 16.35
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -15.825,
+            "momentStart": 16.35,
+            "shearEnd": -15.825,
+            "momentEnd": -15.3
+          },
+          {
+            "member": 3,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 8.55,
+            "momentStart": -15.3,
+            "shearEnd": 8.55,
+            "momentEnd": 10.35
+          },
+          {
+            "member": 4,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -3.45,
+            "momentStart": 10.35,
+            "shearEnd": -3.45,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-continuous-three-span",
+      "title": "三跨連續梁（4 m、6 m、4 m），各跨中點受不同的集中力",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 7,
+            "y": 0
+          },
+          {
+            "id": 5,
+            "x": 10,
+            "y": 0
+          },
+          {
+            "id": 6,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "id": 7,
+            "x": 14,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 5,
+            "start": 5,
+            "end": 6,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 6,
+            "start": 6,
+            "end": 7,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          },
+          {
+            "node": 5,
+            "type": "rollerX"
+          },
+          {
+            "node": 7,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -30,
+            "m": 0
+          },
+          {
+            "node": 6,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.000631868131868
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.00178113553114,
+            "rz": 0.00140796703297
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.00626373626374
+          },
+          {
+            "node": 4,
+            "ux": 0.0,
+            "uy": -0.0246634615385,
+            "rz": 0.000535714285714
+          },
+          {
+            "node": 5,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00412087912088
+          },
+          {
+            "node": 6,
+            "ux": 0.0,
+            "uy": -0.00274267399267,
+            "rz": -0.00176510989011
+          },
+          {
+            "node": 7,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00293956043956
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 0.776098901099,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 23.5096153846,
+            "mz": 0.0
+          },
+          {
+            "node": 5,
+            "rx": 0.0,
+            "ry": 31.0096153846,
+            "mz": 0.0
+          },
+          {
+            "node": 7,
+            "rx": 0.0,
+            "ry": 4.70467032967,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.776098901099,
+            "momentStart": 0.0,
+            "shearEnd": 0.776098901099,
+            "momentEnd": 1.5521978022
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -9.2239010989,
+            "momentStart": 1.5521978022,
+            "shearEnd": -9.2239010989,
+            "momentEnd": -16.8956043956
+          },
+          {
+            "member": 3,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 14.2857142857,
+            "momentStart": -16.8956043956,
+            "shearEnd": 14.2857142857,
+            "momentEnd": 25.9615384615
+          },
+          {
+            "member": 4,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -15.7142857143,
+            "momentStart": 25.9615384615,
+            "shearEnd": -15.7142857143,
+            "momentEnd": -21.1813186813
+          },
+          {
+            "member": 5,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 15.2953296703,
+            "momentStart": -21.1813186813,
+            "shearEnd": 15.2953296703,
+            "momentEnd": 9.40934065934
+          },
+          {
+            "member": 6,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -4.70467032967,
+            "momentStart": 9.40934065934,
+            "shearEnd": -4.70467032967,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-poster-overhang",
+      "title": "海報範例：外伸梁，A(0) 為 pin、C(2) 為 rollerX、B(4) 自由端受 5 kN 向下",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -5,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00166666666667
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.0133333333333,
+            "rz": -0.00833333333333
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.00333333333333
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": -5.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -5.0,
+            "momentStart": 0.0,
+            "shearEnd": -5.0,
+            "momentEnd": -10.0
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 5.0,
+            "momentStart": -10.0,
+            "shearEnd": 5.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-stepped-cantilever",
+      "title": "各段 EI 不同的階梯懸臂梁（I = 2000 與 500 cm⁴），自由端受集中力",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 2000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 500
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -6,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.013,
+            "rz": -0.012
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": -0.103,
+            "rz": -0.039
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 6.0,
+            "mz": 30.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 6.0,
+            "momentStart": -30.0,
+            "shearEnd": 6.0,
+            "momentEnd": -18.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 6.0,
+            "momentStart": -18.0,
+            "shearEnd": 6.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-continuous-different-ei",
+      "title": "各跨 EI 不同的兩跨連續梁（E = 200、I = 1000 與 E = 70、I = 4000）",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 5,
+            "x": 8,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 70,
+            "A": 10,
+            "I": 4000
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "E": 70,
+            "A": 10,
+            "I": 4000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          },
+          {
+            "node": 5,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.00604166666667
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.00739583333333,
+            "rz": 0.000989583333333
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00208333333333
+          },
+          {
+            "node": 4,
+            "ux": 0.0,
+            "uy": -0.000520833333333,
+            "rz": -0.000706845238095
+          },
+          {
+            "node": 5,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.000744047619048
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 7.03125,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 20.9375,
+            "mz": 0.0
+          },
+          {
+            "node": 5,
+            "rx": 0.0,
+            "ry": 2.03125,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 7.03125,
+            "momentStart": 0.0,
+            "shearEnd": 7.03125,
+            "momentEnd": 14.0625
+          },
+          {
+            "member": 2,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -12.96875,
+            "momentStart": 14.0625,
+            "shearEnd": -12.96875,
+            "momentEnd": -11.875
+          },
+          {
+            "member": 3,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 7.96875,
+            "momentStart": -11.875,
+            "shearEnd": 7.96875,
+            "momentEnd": 4.0625
+          },
+          {
+            "member": 4,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -2.03125,
+            "momentStart": 4.0625,
+            "shearEnd": -2.03125,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-reversed-members-unsorted-nodes",
+      "title": "桿件的 start/end 由右往左給、節點陣列未依 x 排序：結果仍以 x 較小那端為 start",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 6,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "rollerX"
+          },
+          {
+            "node": 2,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -9,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.01
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.008
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": -0.016,
+            "rz": 0.004
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 6.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 3.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -6.0,
+            "momentStart": 12.0,
+            "shearEnd": -6.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 4.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 3.0,
+            "momentStart": 0.0,
+            "shearEnd": 3.0,
+            "momentEnd": 12.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-moment-at-support",
+      "title": "彎矩作用在支承節點上：簡支梁端點受彎矩，端點轉角 ML/3EI 與 ML/6EI",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 1,
+            "fx": 0,
+            "fy": 0,
+            "m": 8
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00533333333333
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.00266666666667
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 2.0,
+            "mz": 0.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": -2.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 4.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 2.0,
+            "momentStart": -8.0,
+            "shearEnd": 2.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-load-on-support",
+      "title": "集中力直接作用在支承節點上：位移與內力不變，反力多出同樣大小（17 與 14）",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 1,
+            "fx": 0,
+            "fy": -7,
+            "m": 0
+          },
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -4,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.0225
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 17.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 14.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": 0.0,
+            "shearEnd": 10.0,
+            "momentEnd": 30.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -10.0,
+            "momentStart": 30.0,
+            "shearEnd": -10.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-all-dofs-restrained",
+      "title": "所有自由度都被拘束（K_ff 為 0×0）：位移與內力為 0，反力等於負的外力",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 2,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 1,
+            "fx": 0,
+            "fy": -5,
+            "m": 3
+          },
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": 8,
+            "m": -6
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 5.0,
+            "mz": -3.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": -8.0,
+            "mz": 6.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 4.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-roller-y-ineffective",
+      "title": "梁上的 rollerY 沒有作用：結果與懸臂梁相同，該節點的反力全為 0，警告 ineffectiveSupport",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 2,
+            "type": "rollerY"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": -0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 30.0
+          },
+          {
+            "node": 2,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": -30.0,
+            "shearEnd": 10.0,
+            "momentEnd": 0.0
+          }
+        ],
+        "warnings": [
+          "ineffectiveSupport"
+        ]
+      }
+    },
+    {
+      "id": "beam-no-loads",
+      "title": "只有數值全為 0 的載重：照樣求解，結果全為 0，警告 noLoads",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 0.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 0.0,
+            "momentStart": 0.0,
+            "shearEnd": 0.0,
+            "momentEnd": 0.0
+          }
+        ],
+        "warnings": [
+          "noLoads"
+        ]
+      }
+    },
+    {
+      "id": "beam-default-properties",
+      "title": "省略 E、A、I 與載重的 fx、m：使用預設值 E = 200、I = 1000，載重分量為 0",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fy": -10
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": -0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 30.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": -30.0,
+            "shearEnd": 10.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-irrelevant-fields-ignored",
+      "title": "梁忽略 A（即使 ≤ 0）與載重的 fx：結果與簡支梁中點集中力相同，axial、stress 為 0",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 0,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": -3,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 50,
+            "fy": -20,
+            "m": 0
+          },
+          {
+            "node": 1,
+            "fx": -30,
+            "fy": 0,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.0225
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.045,
+            "rz": 0.0
+          },
+          {
+            "node": 3,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0225
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          },
+          {
+            "node": 3,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": 0.0,
+            "shearEnd": 10.0,
+            "momentEnd": 30.0
+          },
+          {
+            "member": 2,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -10.0,
+            "momentStart": 30.0,
+            "shearEnd": -10.0,
+            "momentEnd": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-unconnected-node",
+      "title": "梁有未連接節點：它身上的支承與載重都被忽略；自由端同時受集中力與彎矩",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          },
+          {
+            "node": 3,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 12
+          },
+          {
+            "node": 3,
+            "fx": 0,
+            "fy": -99,
+            "m": 5
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 1,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 2,
+            "ux": 0.0,
+            "uy": -0.018,
+            "rz": -0.0045
+          }
+        ],
+        "reactions": [
+          {
+            "node": 1,
+            "rx": 0.0,
+            "ry": 10.0,
+            "mz": 18.0
+          }
+        ],
+        "members": [
+          {
+            "member": 1,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 10.0,
+            "momentStart": -18.0,
+            "shearEnd": 10.0,
+            "momentEnd": 12.0
+          }
+        ],
+        "warnings": [
+          "unconnectedNode"
+        ]
+      }
+    },
+    {
+      "id": "beam-indeterminate-mixed",
+      "title": "綜合靜不定梁：固定端、中間滾支、右端 pin，id 不連續、順序打亂、桿件方向與 EI 混用",
+      "source": "reference",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 30,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "id": 10,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 50,
+            "x": 9,
+            "y": 0
+          },
+          {
+            "id": 20,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 40,
+            "x": 7,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 7,
+            "start": 10,
+            "end": 20,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 3,
+            "start": 30,
+            "end": 20,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 9,
+            "start": 40,
+            "end": 30,
+            "E": 70,
+            "A": 10,
+            "I": 3000
+          },
+          {
+            "id": 5,
+            "start": 40,
+            "end": 50,
+            "E": 70,
+            "A": 10,
+            "I": 3000
+          }
+        ],
+        "supports": [
+          {
+            "node": 10,
+            "type": "fixed"
+          },
+          {
+            "node": 30,
+            "type": "rollerX"
+          },
+          {
+            "node": 50,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 20,
+            "fx": 0,
+            "fy": -12,
+            "m": 5
+          },
+          {
+            "node": 40,
+            "fx": 0,
+            "fy": -8,
+            "m": 0
+          },
+          {
+            "node": 30,
+            "fx": 0,
+            "fy": 0,
+            "m": -6
+          },
+          {
+            "node": 50,
+            "fx": 0,
+            "fy": 0,
+            "m": 4
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "displacements": [
+          {
+            "node": 30,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": -0.00309921259843
+          },
+          {
+            "node": 10,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.0
+          },
+          {
+            "node": 50,
+            "ux": 0.0,
+            "uy": 0.0,
+            "rz": 0.00535913010874
+          },
+          {
+            "node": 20,
+            "ux": 0.0,
+            "uy": -0.00160837795276,
+            "rz": 0.000967748031496
+          },
+          {
+            "node": 40,
+            "ux": 0.0,
+            "uy": -0.00549901262342,
+            "rz": -0.000564979377578
+          }
+        ],
+        "reactions": [
+          {
+            "node": 30,
+            "rx": 0.0,
+            "ry": 10.0513070866,
+            "mz": 0.0
+          },
+          {
+            "node": 10,
+            "rx": 0.0,
+            "ry": 7.72837795276,
+            "mz": 6.76062992126
+          },
+          {
+            "node": 50,
+            "rx": 0.0,
+            "ry": 2.22031496063,
+            "mz": 0.0
+          }
+        ],
+        "members": [
+          {
+            "member": 7,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 7.72837795276,
+            "momentStart": -6.76062992126,
+            "shearEnd": 7.72837795276,
+            "momentEnd": 8.69612598425
+          },
+          {
+            "member": 3,
+            "length": 3.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -4.27162204724,
+            "momentStart": 3.69612598425,
+            "shearEnd": -4.27162204724,
+            "momentEnd": -9.11874015748
+          },
+          {
+            "member": 9,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": 5.77968503937,
+            "momentStart": -3.11874015748,
+            "shearEnd": 5.77968503937,
+            "momentEnd": 8.44062992126
+          },
+          {
+            "member": 5,
+            "length": 2.0,
+            "axial": 0.0,
+            "stress": 0.0,
+            "shearStart": -2.22031496063,
+            "momentStart": 8.44062992126,
+            "shearEnd": -2.22031496063,
+            "momentEnd": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "beam-unstable-disconnected-segment",
+      "title": "不穩定：兩段互不相連的梁，第二段只有一個 pin，可以繞它轉動",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 8,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 2,
+            "type": "rollerX"
+          },
+          {
+            "node": 3,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "beam-unstable-unsupported-segment",
+      "title": "不穩定：兩段互不相連的梁，第二段完全沒有支承",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0
+          },
+          {
+            "id": 4,
+            "x": 8,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "fixed"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          },
+          {
+            "node": 4,
+            "fx": 0,
+            "fy": -10,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "unstable"
+      }
+    },
+    {
+      "id": "beam-invalid-node-off-axis",
+      "title": "驗證錯誤 beamNodeOffAxis：梁的節點不在 x 軸上",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0.5
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "beamNodeOffAxis"
+        ]
+      }
+    },
+    {
+      "id": "beam-invalid-overlapping-members",
+      "title": "驗證錯誤 overlappingMembers：兩支桿件在 x 軸上的區間重疊 2 m",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "overlappingMembers"
+        ]
+      }
+    },
+    {
+      "id": "beam-invalid-insufficient-restraints",
+      "title": "驗證錯誤 insufficientRestraints：梁只有一個 pin（1 個拘束，少於 2）",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "insufficientRestraints"
+        ]
+      }
+    },
+    {
+      "id": "beam-invalid-non-positive-inertia",
+      "title": "驗證錯誤 nonPositiveProperty：梁桿件的 I 為 0",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 0
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "pin"
+          },
+          {
+            "node": 3,
+            "type": "rollerX"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "nonPositiveProperty"
+        ]
+      }
+    },
+    {
+      "id": "beam-invalid-roller-y-only",
+      "title": "驗證錯誤 noSupports：梁上只有 rollerY，沒有任何有效支承",
+      "source": "analytic",
+      "model": {
+        "kind": "beam",
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 10,
+            "I": 1000
+          }
+        ],
+        "supports": [
+          {
+            "node": 1,
+            "type": "rollerY"
+          },
+          {
+            "node": 3,
+            "type": "rollerY"
+          }
+        ],
+        "loads": [
+          {
+            "node": 2,
+            "fx": 0,
+            "fy": -20,
+            "m": 0
+          }
+        ]
+      },
+      "expect": {
+        "status": "invalid",
+        "errors": [
+          "noSupports"
+        ]
+      }
+    }
+  ]
+}
