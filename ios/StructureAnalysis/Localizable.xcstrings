@@ -1,0 +1,3075 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "%@ 副本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ copy"
+          }
+        }
+      }
+    },
+    "%@ 千牛頓向上": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilonewtons up"
+          }
+        }
+      }
+    },
+    "%@ 千牛頓向下": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilonewtons down"
+          }
+        }
+      }
+    },
+    "%@ 千牛頓向右": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilonewtons right"
+          }
+        }
+      }
+    },
+    "%@ 千牛頓向左": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilonewtons left"
+          }
+        }
+      }
+    },
+    "%@ 千牛頓，方向 %@ 度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilonewtons at %@ degrees"
+          }
+        }
+      }
+    },
+    "%@ 壓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ C"
+          }
+        }
+      }
+    },
+    "%@ 必須大於 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ must be greater than 0"
+          }
+        }
+      }
+    },
+    "%@ 拉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ T"
+          }
+        }
+      }
+    },
+    "%lld 個問題": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issues"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "0": {
+      "shouldTranslate": false
+    },
+    "0 kN（零力桿）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 kN (zero-force)"
+          }
+        }
+      }
+    },
+    "3 m 見方、兩支對角桿，一次靜不定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 m square with two diagonals; one degree indeterminate."
+          }
+        }
+      }
+    },
+    "3-4-5 三角桁架": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3-4-5 Triangle Truss"
+          }
+        }
+      }
+    },
+    "Fx": {
+      "shouldTranslate": false
+    },
+    "Fy": {
+      "shouldTranslate": false
+    },
+    "x": {
+      "shouldTranslate": false
+    },
+    "x %@ 公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x %@ meters"
+          }
+        }
+      }
+    },
+    "x %@ 公尺，y %@ 公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x %@ meters, y %@ meters"
+          }
+        }
+      }
+    },
+    "x 向右、y 向上為正。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x is positive to the right, y is positive up."
+          }
+        }
+      }
+    },
+    "y": {
+      "shouldTranslate": false
+    },
+    "↺ 逆時針": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↺ Counterclockwise"
+          }
+        }
+      }
+    },
+    "↻ 順時針": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↻ Clockwise"
+          }
+        }
+      }
+    },
+    "一個模型最多 %lld 個節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A model can have up to %lld nodes."
+          }
+        }
+      }
+    },
+    "下一步：再加一個節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: add another node"
+          }
+        }
+      }
+    },
+    "下一步：再加支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: add more supports"
+          }
+        }
+      }
+    },
+    "下一步：加上支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: add supports"
+          }
+        }
+      }
+    },
+    "下一步：連接桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: connect members"
+          }
+        }
+      }
+    },
+    "也可以在畫布上拖曳這個節點來移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can also drag this node on the canvas."
+          }
+        }
+      }
+    },
+    "交叉斜撐方框": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cross-Braced Panel"
+          }
+        }
+      }
+    },
+    "位移 v (m)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflection v (m)"
+          }
+        }
+      }
+    },
+    "位移　%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Displacement  %@"
+          }
+        }
+      }
+    },
+    "位移全部是 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All displacements are 0"
+          }
+        }
+      }
+    },
+    "位移太大，結果只能參考": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Displacements are too large to trust"
+          }
+        }
+      }
+    },
+    "位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "儲存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "內力與變形圖": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagrams"
+          }
+        }
+      }
+    },
+    "全部是 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All zero"
+          }
+        }
+      }
+    },
+    "兩個支承相距 2 m，自由端受 5 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supports 2 m apart, 5 kN at the free end."
+          }
+        }
+      }
+    },
+    "兩支桿件、兩個鉸支承，節點受 10 kN 向下。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two members, two pin supports, 10 kN down at the free joint."
+          }
+        }
+      }
+    },
+    "兩端固定梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed-Fixed Beam"
+          }
+        }
+      }
+    },
+    "兩跨連續梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two-Span Continuous Beam"
+          }
+        }
+      }
+    },
+    "分享…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share…"
+          }
+        }
+      }
+    },
+    "分享模型檔": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Model File"
+          }
+        }
+      }
+    },
+    "分享結果圖片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Results Image"
+          }
+        }
+      }
+    },
+    "分量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Components"
+          }
+        }
+      }
+    },
+    "刪除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "刪除「%@」？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "刪除其中一支。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete one of them."
+          }
+        }
+      }
+    },
+    "刪除桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Member"
+          }
+        }
+      }
+    },
+    "刪除模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Model"
+          }
+        }
+      }
+    },
+    "刪除節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Node"
+          }
+        }
+      }
+    },
+    "刪除這支桿件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this member."
+          }
+        }
+      }
+    },
+    "剪力 V (kN)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shear V (kN)"
+          }
+        }
+      }
+    },
+    "力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force"
+          }
+        }
+      }
+    },
+    "加上支承或桿件。常見原因：桿件沒有圍成三角形，或支承反力全部平行或交於一點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " Add a support or a member. Common causes: members that don’t form triangles, or reactions that are all parallel or meet at one point."
+          }
+        }
+      }
+    },
+    "加入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "加入桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Member"
+          }
+        }
+      }
+    },
+    "加入節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Node"
+          }
+        }
+      }
+    },
+    "反力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reactions"
+          }
+        }
+      }
+    },
+    "反力 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reaction %@"
+          }
+        }
+      }
+    },
+    "反力　%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reaction  %@"
+          }
+        }
+      }
+    },
+    "反力是支承作用在結構上的力。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reactions are the forces the supports apply to the structure."
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "可以垂直滑動，只擋住水平移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slides vertically; stops horizontal movement only."
+          }
+        }
+      }
+    },
+    "可以水平滑動，只擋住垂直移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slides horizontally; stops vertical movement only."
+          }
+        }
+      }
+    },
+    "可以計算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        }
+      }
+    },
+    "可以計算 · %lld 個提醒": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ready · %lld warning"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ready · %lld warnings"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "右端 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right end %@"
+          }
+        }
+      }
+    },
+    "合力 %@，方向 %@°": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultant %@ at %@°"
+          }
+        }
+      }
+    },
+    "合力 0 kN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultant 0 kN"
+          }
+        }
+      }
+    },
+    "名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "向上": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up"
+          }
+        }
+      }
+    },
+    "向下": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        }
+      }
+    },
+    "向右": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        }
+      }
+    },
+    "向右、向上、逆時針為正；軸力以拉為正；彎矩以下緣受拉為正。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right, up, and counterclockwise are positive. Axial force is positive in tension. Bending moment is positive when the bottom fiber is in tension."
+          }
+        }
+      }
+    },
+    "向右、向上為正。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right and up are positive."
+          }
+        }
+      }
+    },
+    "向左": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        }
+      }
+    },
+    "單位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units"
+          }
+        }
+      }
+    },
+    "單位固定，不能切換。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units are fixed."
+          }
+        }
+      }
+    },
+    "單指拖曳空白處可以平移，雙指捏合可以縮放。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag an empty area with one finger to pan. Pinch to zoom."
+          }
+        }
+      }
+    },
+    "回到編輯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Editing"
+          }
+        }
+      }
+    },
+    "固定端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed support"
+          }
+        }
+      }
+    },
+    "固定端（在桁架中等同鉸支承）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed support (acts as a pin in a truss)"
+          }
+        }
+      }
+    },
+    "在圖上拖曳，查看任一位置的數值": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag across a chart to read values"
+          }
+        }
+      }
+    },
+    "在檢閱器輸入正數。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a positive number in the inspector."
+          }
+        }
+      }
+    },
+    "壓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compression"
+          }
+        }
+      }
+    },
+    "壓 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C %@"
+          }
+        }
+      }
+    },
+    "壓力 %@ 千牛頓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compression %@ kilonewtons"
+          }
+        }
+      }
+    },
+    "外伸梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overhanging Beam"
+          }
+        }
+      }
+    },
+    "大小": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnitude"
+          }
+        }
+      }
+    },
+    "大小不能是負數，方向請用下面的按鈕選": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnitude can’t be negative. Choose the direction below."
+          }
+        }
+      }
+    },
+    "大小與方向": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size & Direction"
+          }
+        }
+      }
+    },
+    "套用到所有桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to All Members"
+          }
+        }
+      }
+    },
+    "套用到所有梁段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to All Segments"
+          }
+        }
+      }
+    },
+    "好": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "屋頂桁架": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roof Truss"
+          }
+        }
+      }
+    },
+    "左端 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left end %@"
+          }
+        }
+      }
+    },
+    "已刪除桿件 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted member %lld"
+          }
+        }
+      }
+    },
+    "已刪除節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted node %lld"
+          }
+        }
+      }
+    },
+    "已加入桿件 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added member %lld"
+          }
+        }
+      }
+    },
+    "已加入節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added node %lld"
+          }
+        }
+      }
+    },
+    "已拷貝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "已移除節點 %lld 的支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed the support from node %lld"
+          }
+        }
+      }
+    },
+    "已還原%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undid %@"
+          }
+        }
+      }
+    },
+    "已重做%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redid %@"
+          }
+        }
+      }
+    },
+    "建立桁架或梁，或先打開一個範例看看。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a truss or a beam, or start from an example."
+          }
+        }
+      }
+    },
+    "彈性模數 E": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modulus E"
+          }
+        }
+      }
+    },
+    "彎矩": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moment"
+          }
+        }
+      }
+    },
+    "彎矩 M (kN·m)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moment M (kN·m)"
+          }
+        }
+      }
+    },
+    "彎矩載重與轉角以逆時針為正。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applied moments and rotations are positive counterclockwise."
+          }
+        }
+      }
+    },
+    "彎矩逆時針 %@ 千牛頓公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moment %@ kilonewton meters counterclockwise"
+          }
+        }
+      }
+    },
+    "彎矩順時針 %@ 千牛頓公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moment %@ kilonewton meters clockwise"
+          }
+        }
+      }
+    },
+    "從側邊欄選一個模型，或新增一個。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a model from the sidebar, or create one."
+          }
+        }
+      }
+    },
+    "從檔案匯入…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Files…"
+          }
+        }
+      }
+    },
+    "慣性矩 I": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moment of inertia I"
+          }
+        }
+      }
+    },
+    "應力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stress"
+          }
+        }
+      }
+    },
+    "懸臂梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cantilever Beam"
+          }
+        }
+      }
+    },
+    "拉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tension"
+          }
+        }
+      }
+    },
+    "拉 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T %@"
+          }
+        }
+      }
+    },
+    "拉力 %@ 千牛頓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tension %@ kilonewtons"
+          }
+        }
+      }
+    },
+    "拖曳選取的節點可以移動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the selected node to move it"
+          }
+        }
+      }
+    },
+    "拷貝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "拷貝全部結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy All Results"
+          }
+        }
+      }
+    },
+    "擋住水平與垂直移動，可以轉動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops horizontal and vertical movement; free to rotate."
+          }
+        }
+      }
+    },
+    "擋住移動與轉動，只用在梁。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops movement and rotation. Beams only."
+          }
+        }
+      }
+    },
+    "操作": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestures"
+          }
+        }
+      }
+    },
+    "支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "支承不足": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough supports"
+          }
+        }
+      }
+    },
+    "支承反力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Reactions"
+          }
+        }
+      }
+    },
+    "支承和桿件擋不住某個方向的移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The supports and members can’t stop movement in some direction."
+          }
+        }
+      }
+    },
+    "支承種類": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support type"
+          }
+        }
+      }
+    },
+    "支承符號": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Symbols"
+          }
+        }
+      }
+    },
+    "改成鉸支承、滾支承或固定端。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change it to a pin, roller, or fixed support."
+          }
+        }
+      }
+    },
+    "放大面板": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand Panel"
+          }
+        }
+      }
+    },
+    "數值超出可計算的範圍。檢查座標、E、A、I 和載重有沒有差了很多個數量級。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The numbers are outside the range that can be computed. Check whether coordinates, E, A, I, or loads are off by many orders of magnitude."
+          }
+        }
+      }
+    },
+    "數值超出範圍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value out of range"
+          }
+        }
+      }
+    },
+    "新增": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "新增桁架": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Truss"
+          }
+        }
+      }
+    },
+    "新增梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Beam"
+          }
+        }
+      }
+    },
+    "斷面積 A": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area A"
+          }
+        }
+      }
+    },
+    "方向": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direction"
+          }
+        }
+      }
+    },
+    "更多": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "最大位移超過結構尺寸的 1/20，不符合小變形假設。檢查 E、A、I 與外力的單位和大小。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The largest displacement is over 1/20 of the structure’s size, so small-displacement analysis doesn’t apply. Check the units and values of E, A, I, and the loads."
+          }
+        }
+      }
+    },
+    "格線 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid %@"
+          }
+        }
+      }
+    },
+    "桁架": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truss"
+          }
+        }
+      }
+    },
+    "桁架 · %lld 節點 · %lld 桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truss · Nodes: %lld · Members: %lld"
+          }
+        }
+      }
+    },
+    "桁架至少要拘束 3 個方向，例如一個鉸支承加一個滾支承。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A truss needs at least 3 restraints, such as one pin and one roller."
+          }
+        }
+      }
+    },
+    "桁架，%lld 個節點、%lld 支桿件、%lld 個支承、%lld 個載重。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truss. Nodes: %lld, members: %lld, supports: %lld, loads: %lld. "
+          }
+        }
+      }
+    },
+    "桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member"
+          }
+        }
+      }
+    },
+    "桿件 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member %lld"
+          }
+        }
+      }
+    },
+    "桿件 %lld 和桿件 %lld 連接同一對節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Members %lld and %lld connect the same nodes"
+          }
+        }
+      }
+    },
+    "桿件 %lld 的 E、A 必須大於 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E and A of member %lld must be greater than 0"
+          }
+        }
+      }
+    },
+    "桿件 %lld 的長度是 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member %lld has zero length"
+          }
+        }
+      }
+    },
+    "桿件 %lld，節點 %lld 到節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member %lld, node %lld to node %lld"
+          }
+        }
+      }
+    },
+    "桿件內力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member Forces"
+          }
+        }
+      }
+    },
+    "桿件軸力以拉為正，壓為負。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Axial force is positive in tension, negative in compression."
+          }
+        }
+      }
+    },
+    "梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beam"
+          }
+        }
+      }
+    },
+    "梁 · %lld 節點 · %lld 梁段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beam · Nodes: %lld · Segments: %lld"
+          }
+        }
+      }
+    },
+    "梁只計算垂直力與彎矩，鉸支承和滾支承的結果相同。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beams consider vertical forces and moments only, so a pin and a roller give the same results."
+          }
+        }
+      }
+    },
+    "梁有重疊的節點或桿件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The beam has overlapping nodes or members."
+          }
+        }
+      }
+    },
+    "梁段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segment"
+          }
+        }
+      }
+    },
+    "梁段 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segment %lld"
+          }
+        }
+      }
+    },
+    "梁段 %lld 的 E、I 必須大於 0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E and I of segment %lld must be greater than 0"
+          }
+        }
+      }
+    },
+    "梁段 %lld，節點 %lld 到節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segment %lld, node %lld to node %lld"
+          }
+        }
+      }
+    },
+    "梁段內力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segment Forces"
+          }
+        }
+      }
+    },
+    "梁的彎矩以下緣受拉為正；剪力以斷面左側向上為正。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bending moment is positive when the bottom fiber is in tension. Shear is positive when it acts upward on the left of the section."
+          }
+        }
+      }
+    },
+    "梁的桿件互相重疊。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beam members overlap."
+          }
+        }
+      }
+    },
+    "梁的節點必須都在 y = 0 的軸線上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All beam nodes must lie on y = 0."
+          }
+        }
+      }
+    },
+    "梁至少要拘束 2 個方向，例如兩個支承，或一個固定端。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A beam needs at least 2 restraints, such as two supports or one fixed support."
+          }
+        }
+      }
+    },
+    "梁還需要一個節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The beam needs one more node"
+          }
+        }
+      }
+    },
+    "梁，%lld 個節點、%lld 個梁段、%lld 個支承、%lld 個載重。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beam. Nodes: %lld, segments: %lld, supports: %lld, loads: %lld. "
+          }
+        }
+      }
+    },
+    "模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Models"
+          }
+        }
+      }
+    },
+    "模型是空的。先加入節點和桿件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model is empty. Add nodes and members first."
+          }
+        }
+      }
+    },
+    "模型檢查": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Check"
+          }
+        }
+      }
+    },
+    "模型資料有誤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model data has an error"
+          }
+        }
+      }
+    },
+    "檔案中有節點被指定了多個支承。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A node in the file has more than one support."
+          }
+        }
+      }
+    },
+    "檔案中有重複的桿件編號。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file has duplicate member numbers."
+          }
+        }
+      }
+    },
+    "檔案中有重複的節點編號。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file has duplicate node numbers."
+          }
+        }
+      }
+    },
+    "檔案中的座標或載重不是有效的數字。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A coordinate or load in the file isn’t a valid number."
+          }
+        }
+      }
+    },
+    "檔案中的桿件、支承或載重用到了不存在的節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A member, support, or load in the file refers to a missing node."
+          }
+        }
+      }
+    },
+    "檢閱器": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector"
+          }
+        }
+      }
+    },
+    "正值：下緣受拉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Positive: tension at the bottom"
+          }
+        }
+      }
+    },
+    "正負號": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign Conventions"
+          }
+        }
+      }
+    },
+    "每跨 4 m，跨中各受 10 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two 4 m spans, 10 kN at each midspan."
+          }
+        }
+      }
+    },
+    "清除全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear All"
+          }
+        }
+      }
+    },
+    "清除全部…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear All…"
+          }
+        }
+      }
+    },
+    "清除這個模型的所有內容？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear everything in this model?"
+          }
+        }
+      }
+    },
+    "滾支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller"
+          }
+        }
+      }
+    },
+    "滾支承 ↔︎": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller ↔︎"
+          }
+        }
+      }
+    },
+    "滾支承 ↕︎": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller ↕︎"
+          }
+        }
+      }
+    },
+    "滾支承（可垂直滑動）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller (slides vertically)"
+          }
+        }
+      }
+    },
+    "滾支承（可垂直滑動，對梁沒有作用）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller (slides vertically; no effect on a beam)"
+          }
+        }
+      }
+    },
+    "滾支承（可水平滑動）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roller (slides horizontally)"
+          }
+        }
+      }
+    },
+    "瀏覽範例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Examples"
+          }
+        }
+      }
+    },
+    "無": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "無法儲存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t Save"
+          }
+        }
+      }
+    },
+    "無法匯入「%@」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t Import “%@”"
+          }
+        }
+      }
+    },
+    "狀態": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        }
+      }
+    },
+    "用「支承」工具點一個節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node with the Support tool."
+          }
+        }
+      }
+    },
+    "用「桿件」工具連接兩個節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect two nodes with the Member tool."
+          }
+        }
+      }
+    },
+    "用「節點」工具再加入一個節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add another node with the Node tool."
+          }
+        }
+      }
+    },
+    "用「選取」工具點兩下空白處，會把整個結構縮放到畫面內。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the Select tool, double-tap an empty area to fit the whole structure on screen."
+          }
+        }
+      }
+    },
+    "移動或刪除其中一個。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move or delete one of them."
+          }
+        }
+      }
+    },
+    "移動節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Node"
+          }
+        }
+      }
+    },
+    "移除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "移除載重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Load"
+          }
+        }
+      }
+    },
+    "空的模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty model"
+          }
+        }
+      }
+    },
+    "符合視窗": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom to Fit"
+          }
+        }
+      }
+    },
+    "算不出結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t compute results"
+          }
+        }
+      }
+    },
+    "節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node"
+          }
+        }
+      }
+    },
+    "節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld"
+          }
+        }
+      }
+    },
+    "節點 %lld – 節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld – Node %lld"
+          }
+        }
+      }
+    },
+    "節點 %lld 可以沿垂直方向移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld can move vertically."
+          }
+        }
+      }
+    },
+    "節點 %lld 可以沿水平方向移動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld can move horizontally."
+          }
+        }
+      }
+    },
+    "節點 %lld 可以自由轉動。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld can rotate freely."
+          }
+        }
+      }
+    },
+    "節點 %lld 和節點 %lld 在同一個位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nodes %lld and %lld are at the same position"
+          }
+        }
+      }
+    },
+    "節點 %lld 已加上載重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added a load to node %lld"
+          }
+        }
+      }
+    },
+    "節點 %lld 已經在這個位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld is already at this position"
+          }
+        }
+      }
+    },
+    "節點 %lld 已設為%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld: %@"
+          }
+        }
+      }
+    },
+    "節點 %lld 沒有連到桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld isn’t connected to a member"
+          }
+        }
+      }
+    },
+    "節點 %lld 的支承對梁沒有作用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The support at node %lld has no effect on a beam"
+          }
+        }
+      }
+    },
+    "節點、桿件、支承和載重都會移除。之後可以用「還原」恢復。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nodes, members, supports, and loads are all removed. You can undo this."
+          }
+        }
+      }
+    },
+    "節點不能越過相鄰的節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A node can’t move past its neighbor"
+          }
+        }
+      }
+    },
+    "節點位移": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node Displacements"
+          }
+        }
+      }
+    },
+    "範例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examples"
+          }
+        }
+      }
+    },
+    "範例…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examples…"
+          }
+        }
+      }
+    },
+    "簡支梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simply Supported Beam"
+          }
+        }
+      }
+    },
+    "結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results"
+          }
+        }
+      }
+    },
+    "結果會全部是 0。用「載重」工具點一個節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All results will be 0. Tap a node with the Load tool."
+          }
+        }
+      }
+    },
+    "結構不穩定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The structure is unstable"
+          }
+        }
+      }
+    },
+    "結構畫布": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Structure canvas"
+          }
+        }
+      }
+    },
+    "絕對值最大 %@，在 x = %@ m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest magnitude %@ at x = %@ m"
+          }
+        }
+      }
+    },
+    "編輯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "縮小面板": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse Panel"
+          }
+        }
+      }
+    },
+    "自動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "自訂角度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom angle"
+          }
+        }
+      }
+    },
+    "華倫桁架": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warren Truss"
+          }
+        }
+      }
+    },
+    "複製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        }
+      }
+    },
+    "要合併兩個梁段，請刪除它們之間的節點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To merge two segments, delete the node between them."
+          }
+        }
+      }
+    },
+    "要移動節點，先用「選取」工具點它，再拖曳。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To move a node, tap it with the Select tool, then drag it."
+          }
+        }
+      }
+    },
+    "角度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angle"
+          }
+        }
+      }
+    },
+    "計算時會忽略它，還有它上面的支承和載重。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It’s ignored in the analysis, along with its support and load."
+          }
+        }
+      }
+    },
+    "設定支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Support"
+          }
+        }
+      }
+    },
+    "說明": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        }
+      }
+    },
+    "請輸入數字，例如 2.5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a number, such as 2.5"
+          }
+        }
+      }
+    },
+    "請點一個節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node"
+          }
+        }
+      }
+    },
+    "讀不到這個檔案。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file can’t be read."
+          }
+        }
+      }
+    },
+    "變形 ×%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deformation ×%@"
+          }
+        }
+      }
+    },
+    "變形倍率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deformation Scale"
+          }
+        }
+      }
+    },
+    "變形圖": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deformed Shape"
+          }
+        }
+      }
+    },
+    "變更桿件性質": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Properties"
+          }
+        }
+      }
+    },
+    "變更載重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Load"
+          }
+        }
+      }
+    },
+    "跨度 12 m，下弦兩個節點各受 20 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 m span, 20 kN at two bottom joints."
+          }
+        }
+      }
+    },
+    "跨度 4 m，中點受 10 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 m span, 10 kN at midspan."
+          }
+        }
+      }
+    },
+    "跨度 6 m，中點受 10 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 m span, 10 kN at midspan."
+          }
+        }
+      }
+    },
+    "跨度 8 m、屋脊高 3 m，上弦三個節點受力。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 m span, 3 m ridge, loads at three top joints."
+          }
+        }
+      }
+    },
+    "軸力　%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Axial  %@"
+          }
+        }
+      }
+    },
+    "載重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load"
+          }
+        }
+      }
+    },
+    "載重 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "load %@"
+          }
+        }
+      }
+    },
+    "載重種類": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load type"
+          }
+        }
+      }
+    },
+    "輸入座標…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter Coordinates…"
+          }
+        }
+      }
+    },
+    "輸入方式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input method"
+          }
+        }
+      }
+    },
+    "轉角": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation"
+          }
+        }
+      }
+    },
+    "轉角 θ (rad)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation θ (rad)"
+          }
+        }
+      }
+    },
+    "這個位置已經有節點 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Node %lld is already here"
+          }
+        }
+      }
+    },
+    "這個模型會永久刪除，無法還原。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model will be deleted permanently. You can’t undo this."
+          }
+        }
+      }
+    },
+    "這個檔案不是結構分析模型，或內容已損壞。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file isn’t a structure model, or it’s damaged."
+          }
+        }
+      }
+    },
+    "這個節點沒有連到桿件，不參與計算。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This node isn’t connected to a member, so it isn’t analyzed."
+          }
+        }
+      }
+    },
+    "這兩個節點之間已經有桿件 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member %lld already connects these nodes"
+          }
+        }
+      }
+    },
+    "連接": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connects"
+          }
+        }
+      }
+    },
+    "選取": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        }
+      }
+    },
+    "選擇一個模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Model"
+          }
+        }
+      }
+    },
+    "還不能計算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Ready to Analyze"
+          }
+        }
+      }
+    },
+    "還原": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "還沒有支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No supports yet"
+          }
+        }
+      }
+    },
+    "還沒有桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No members yet"
+          }
+        }
+      }
+    },
+    "還沒有模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Models"
+          }
+        }
+      }
+    },
+    "還沒有載重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No loads yet"
+          }
+        }
+      }
+    },
+    "重做": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo"
+          }
+        }
+      }
+    },
+    "重新命名…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "重新命名模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Model"
+          }
+        }
+      }
+    },
+    "鉸支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin"
+          }
+        }
+      }
+    },
+    "長 3 m，自由端受 5 kN。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 m long, 5 kN at the free end."
+          }
+        }
+      }
+    },
+    "長度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length"
+          }
+        }
+      }
+    },
+    "長度 %@ 公尺": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "length %@ meters"
+          }
+        }
+      }
+    },
+    "長度、位移": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length, displacement"
+          }
+        }
+      }
+    },
+    "關閉": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "零力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zero"
+          }
+        }
+      }
+    },
+    "零力桿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zero-force member"
+          }
+        }
+      }
+    },
+    "需要精確座標時，用「節點」工具的「輸入座標…」，或在檢閱器修改。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For exact coordinates, use Enter Coordinates in the Node tool, or edit them in the inspector."
+          }
+        }
+      }
+    },
+    "顯示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display"
+          }
+        }
+      }
+    },
+    "顯示問題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Issues"
+          }
+        }
+      }
+    },
+    "顯示結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Results"
+          }
+        }
+      }
+    },
+    "點一下加入節點，節點之間會自動連成梁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to add nodes. They join into a beam automatically"
+          }
+        }
+      }
+    },
+    "點一下畫布加入節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the canvas to add a node"
+          }
+        }
+      }
+    },
+    "點一下節點或桿件來編輯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node or member to edit it"
+          }
+        }
+      }
+    },
+    "點一下節點或桿件查看數值": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node or member to see its values"
+          }
+        }
+      }
+    },
+    "點一下節點或梁段來編輯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node or segment to edit it"
+          }
+        }
+      }
+    },
+    "點一個節點，加上 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node to add %@"
+          }
+        }
+      }
+    },
+    "點一個節點，加上%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node to add: %@"
+          }
+        }
+      }
+    },
+    "點一個節點，移除它的支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a node to remove its support"
+          }
+        }
+      }
+    },
+    "點兩個位置，定出梁的兩端": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap two points to set the ends of the beam"
+          }
+        }
+      }
+    },
+    "點兩個位置，畫出第一支桿件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap two points to draw your first member"
+          }
+        }
+      }
+    },
+    "點第一個節點，或從節點拖曳到另一個節點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the first node, or drag from one node to another"
+          }
+        }
+      }
+    },
+    "點第二個節點；再點一次起點可取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the second node, or tap the first again to cancel"
+          }
+        }
+      }
+    },
+    "，": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

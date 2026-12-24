@@ -1,0 +1,514 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A5A000000000000000000072 /* StructureKit in Frameworks */ = {isa = PBXBuildFile; productRef = A5A000000000000000000071 /* StructureKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A5A000000000000000000041 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A5A000000000000000000040 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5A000000000000000000001;
+			remoteInfo = StructureAnalysis;
+		};
+		A5A000000000000000000042 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A5A000000000000000000040 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5A000000000000000000001;
+			remoteInfo = StructureAnalysis;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A5A000000000000000000002 /* StructureAnalysis.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StructureAnalysis.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5A000000000000000000004 /* StructureAnalysisTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StructureAnalysisTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5A000000000000000000006 /* StructureAnalysisUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StructureAnalysisUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A5A000000000000000000013 /* Exceptions for "StructureAnalysis" folder in "StructureAnalysis" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A5A000000000000000000001 /* StructureAnalysis */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A5A000000000000000000010 /* StructureAnalysis */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A5A000000000000000000013 /* Exceptions for "StructureAnalysis" folder in "StructureAnalysis" target */,
+			);
+			path = StructureAnalysis;
+			sourceTree = "<group>";
+		};
+		A5A000000000000000000011 /* StructureAnalysisTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StructureAnalysisTests;
+			sourceTree = "<group>";
+		};
+		A5A000000000000000000012 /* StructureAnalysisUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StructureAnalysisUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A5A000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A5A000000000000000000072 /* StructureKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000027 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A5A000000000000000000030 = {
+			isa = PBXGroup;
+			children = (
+				A5A000000000000000000010 /* StructureAnalysis */,
+				A5A000000000000000000011 /* StructureAnalysisTests */,
+				A5A000000000000000000012 /* StructureAnalysisUITests */,
+				A5A000000000000000000031 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A5A000000000000000000031 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A5A000000000000000000002 /* StructureAnalysis.app */,
+				A5A000000000000000000004 /* StructureAnalysisTests.xctest */,
+				A5A000000000000000000006 /* StructureAnalysisUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A5A000000000000000000001 /* StructureAnalysis */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5A000000000000000000051 /* Build configuration list for PBXNativeTarget "StructureAnalysis" */;
+			buildPhases = (
+				A5A000000000000000000020 /* Sources */,
+				A5A000000000000000000021 /* Frameworks */,
+				A5A000000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A5A000000000000000000010 /* StructureAnalysis */,
+			);
+			name = StructureAnalysis;
+			packageProductDependencies = (
+				A5A000000000000000000071 /* StructureKit */,
+			);
+			productName = StructureAnalysis;
+			productReference = A5A000000000000000000002 /* StructureAnalysis.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A5A000000000000000000003 /* StructureAnalysisTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5A000000000000000000052 /* Build configuration list for PBXNativeTarget "StructureAnalysisTests" */;
+			buildPhases = (
+				A5A000000000000000000023 /* Sources */,
+				A5A000000000000000000024 /* Frameworks */,
+				A5A000000000000000000025 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5A000000000000000000043 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A5A000000000000000000011 /* StructureAnalysisTests */,
+			);
+			name = StructureAnalysisTests;
+			productName = StructureAnalysisTests;
+			productReference = A5A000000000000000000004 /* StructureAnalysisTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A5A000000000000000000005 /* StructureAnalysisUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5A000000000000000000053 /* Build configuration list for PBXNativeTarget "StructureAnalysisUITests" */;
+			buildPhases = (
+				A5A000000000000000000026 /* Sources */,
+				A5A000000000000000000027 /* Frameworks */,
+				A5A000000000000000000028 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5A000000000000000000044 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A5A000000000000000000012 /* StructureAnalysisUITests */,
+			);
+			name = StructureAnalysisUITests;
+			productName = StructureAnalysisUITests;
+			productReference = A5A000000000000000000006 /* StructureAnalysisUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A5A000000000000000000040 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					A5A000000000000000000001 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					A5A000000000000000000003 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = A5A000000000000000000001;
+					};
+					A5A000000000000000000005 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = A5A000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = A5A000000000000000000050 /* Build configuration list for PBXProject "StructureAnalysis" */;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hant",
+			);
+			mainGroup = A5A000000000000000000030;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A5A000000000000000000070 /* XCLocalSwiftPackageReference "StructureKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A5A000000000000000000031 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A5A000000000000000000001 /* StructureAnalysis */,
+				A5A000000000000000000003 /* StructureAnalysisTests */,
+				A5A000000000000000000005 /* StructureAnalysisUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A5A000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000028 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A5A000000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5A000000000000000000026 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A5A000000000000000000043 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5A000000000000000000001 /* StructureAnalysis */;
+			targetProxy = A5A000000000000000000041 /* PBXContainerItemProxy */;
+		};
+		A5A000000000000000000044 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5A000000000000000000001 /* StructureAnalysis */;
+			targetProxy = A5A000000000000000000042 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A5A000000000000000000060 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5TL8PL3VGP;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A5A000000000000000000061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5TL8PL3VGP;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A5A000000000000000000062 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = StructureAnalysis/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysis;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A5A000000000000000000063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = StructureAnalysis/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysis;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A5A000000000000000000064 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysisTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StructureAnalysis.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StructureAnalysis";
+			};
+			name = Debug;
+		};
+		A5A000000000000000000065 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysisTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/StructureAnalysis.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StructureAnalysis";
+			};
+			name = Release;
+		};
+		A5A000000000000000000066 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysisUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StructureAnalysis;
+			};
+			name = Debug;
+		};
+		A5A000000000000000000067 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MikePai.StructureAnalysisUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StructureAnalysis;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A5A000000000000000000050 /* Build configuration list for PBXProject "StructureAnalysis" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5A000000000000000000060 /* Debug */,
+				A5A000000000000000000061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5A000000000000000000051 /* Build configuration list for PBXNativeTarget "StructureAnalysis" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5A000000000000000000062 /* Debug */,
+				A5A000000000000000000063 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5A000000000000000000052 /* Build configuration list for PBXNativeTarget "StructureAnalysisTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5A000000000000000000064 /* Debug */,
+				A5A000000000000000000065 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5A000000000000000000053 /* Build configuration list for PBXNativeTarget "StructureAnalysisUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5A000000000000000000066 /* Debug */,
+				A5A000000000000000000067 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A5A000000000000000000070 /* XCLocalSwiftPackageReference "StructureKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = StructureKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A5A000000000000000000071 /* StructureKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StructureKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = A5A000000000000000000040 /* Project object */;
+}
