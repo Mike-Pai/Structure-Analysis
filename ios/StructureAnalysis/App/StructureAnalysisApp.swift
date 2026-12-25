@@ -67,6 +67,7 @@ struct RootView: View {
                 }
             }
         }
+        .background { shortcuts }
         .onGeometryChange(for: Bool.self, of: { $0.size.width < 1000 }) { isNarrow = $0 }
         .onAppear(perform: restore)
         .onChange(of: selection) { _, id in load(id) }
@@ -85,6 +86,22 @@ struct RootView: View {
         } message: {
             Text(verbatim: library.saveError ?? "")
         }
+    }
+
+    /// 選單裡的按鈕要等選單打開才會註冊快速鍵，所以另外放在畫面上，不用先打開選單。
+    private var shortcuts: some View {
+        Group {
+            Button("新增桁架") { addFromKeyboard(.truss) }.keyboardShortcut("n")
+            Button("新增梁") { addFromKeyboard(.beam) }.keyboardShortcut("n", modifiers: [.command, .shift])
+        }
+        .hidden()
+    }
+
+    /// 已經開著同一種空白模型時不再新增，按住快速鍵不放才不會多出一串模型。
+    private func addFromKeyboard(_ kind: StructureKind) {
+        if UIApplication.shared.isShowingModal { return }
+        if let editor, editor.canEdit, editor.kind == kind, editor.model.nodes.isEmpty { return }
+        open(library.addNew(kind).id, .edit)
     }
 
     private func open(_ id: UUID, _ mode: EditorMode) {

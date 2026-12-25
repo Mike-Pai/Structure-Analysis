@@ -55,8 +55,10 @@ struct EditingControls: View {
                 .accessibilityIdentifier("hint-bar")
             HStack(spacing: 4) {
                 ForEach(Array(EditorTool.tools(for: editor.kind).enumerated()), id: \.element) { index, tool in
-                    ToolButton(tool: tool, isSelected: editor.tool == tool) { editor.tool = tool }
-                        .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
+                    ToolButton(tool: tool, isSelected: editor.tool == tool) {
+                        UIApplication.shared.performUnlessModal { editor.tool = tool }
+                    }
+                    .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
                 }
             }
             .padding(4)

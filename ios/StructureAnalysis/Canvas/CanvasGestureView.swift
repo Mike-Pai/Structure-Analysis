@@ -51,6 +51,8 @@ final class CanvasTouchView: UIView, UIGestureRecognizerDelegate {
             recognizer.delegate = self
             addGestureRecognizer(recognizer)
         }
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(textDidEndEditing), name: UITextField.textDidEndEditingNotification, object: nil)
     }
 
     @available(*, unavailable)
@@ -78,11 +80,23 @@ final class CanvasTouchView: UIView, UIGestureRecognizerDelegate {
         if window != nil { becomeFirstResponder() }
     }
 
+    /// 欄位輸入完由畫布收回鍵盤，方向鍵和刪除鍵才會繼續有效。延後一輪，換到下一個欄位時就不會搶走焦點。
+    @objc private func textDidEndEditing() {
+        Task { [weak self] in
+            guard let window = self?.window, !UIApplication.shared.isShowingModal, window.firstTextInput == nil else { return }
+            self?.becomeFirstResponder()
+        }
+    }
+
+    /// 退格鍵送出 U+0008，向前刪除鍵送出 U+007F。
+    private static let deleteInputs = [UIKeyCommand.inputDelete, "\u{8}", "\u{7F}"]
+
     override var keyCommands: [UIKeyCommand]? {
-        let inputs = [
-            UIKeyCommand.inputDelete, "\u{8}", UIKeyCommand.inputEscape, UIKeyCommand.inputUpArrow, UIKeyCommand.inputDownArrow,
-            UIKeyCommand.inputLeftArrow, UIKeyCommand.inputRightArrow,
-        ]
+        let inputs =
+            Self.deleteInputs + [
+                UIKeyCommand.inputEscape, UIKeyCommand.inputUpArrow, UIKeyCommand.inputDownArrow, UIKeyCommand.inputLeftArrow,
+                UIKeyCommand.inputRightArrow,
+            ]
         return inputs.map {
             let command = UIKeyCommand(input: $0, modifierFlags: [], action: #selector(handleKey))
             command.wantsPriorityOverSystemBehavior = true
@@ -90,9 +104,10 @@ final class CanvasTouchView: UIView, UIGestureRecognizerDelegate {
         }
     }
 
-    @objc private func handleKey(_ command: UIKeyCommand) {
+    @objc func handleKey(_ command: UIKeyCommand) {
+        if UIApplication.shared.isShowingModal { return }
         switch command.input {
-        case UIKeyCommand.inputDelete, "\u{8}": if let selection = editor.selection { editor.delete(selection) }
+        case let input? where Self.deleteInputs.contains(input): if let selection = editor.selection { editor.delete(selection) }
         case UIKeyCommand.inputEscape: editor.cancel()
         case UIKeyCommand.inputUpArrow: editor.nudge(dx: 0, dy: 1)
         case UIKeyCommand.inputDownArrow: editor.nudge(dx: 0, dy: -1)
@@ -145,4 +160,12 @@ final class CanvasTouchView: UIView, UIGestureRecognizerDelegate {
 
     /// VoiceOver 在畫布空白處點兩下時不要憑空新增節點；新增節點請用「輸入座標」。
     override func accessibilityActivate() -> Bool { true }
+}
+
+extension UIView {
+    /// 正在輸入文字的欄位。
+    fileprivate var firstTextInput: UIView? {
+        if isFirstResponder, self is any UITextInput { return self }
+        return subviews.lazy.compactMap(\.firstTextInput).first
+    }
 }

@@ -7,7 +7,8 @@ struct CanvasLegend: View {
     let editor: EditorState
 
     var body: some View {
-        HStack(spacing: 10) {
+        // 英文或放大字級時一行放不下，換行而不是在字中間斷開。
+        FlowLayout {
             Text(verbatim: editor.kind == .truss ? "kN" : "kN、kN·m")
             if editor.kind == .truss, editor.showsForces {
                 sample("拉", color: CanvasRenderer.tension, dash: [])
@@ -18,6 +19,7 @@ struct CanvasLegend: View {
                 Text("變形 ×\(ValueFormatter.string(editor.deformationScale))")
             }
         }
+        .lineLimit(1)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("canvas-legend")
     }

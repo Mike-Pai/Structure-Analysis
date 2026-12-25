@@ -1,6 +1,7 @@
 import CoreGraphics
 import StructureKit
 import Testing
+import UIKit
 
 @testable import StructureAnalysis
 
@@ -168,5 +169,77 @@ struct EditorStateTests {
             #expect(ratio <= 0.08 * (1 + 1e-9))
             #expect(ratio > 0.03, "\(example.id) 的變形要看得出來")
         }
+    }
+
+    // MARK: 鍵盤
+
+    /// XCUITest 送不出刪除鍵和 Esc，所以直接觸發畫布註冊的按鍵。
+    private func press(_ input: String, _ editor: EditorState) throws {
+        let canvas = CanvasTouchView(editor: editor)
+        canvas.handleKey(try #require(canvas.keyCommands?.first { $0.input == input }))
+    }
+
+    @Test(arguments: ["\u{8}", "\u{7F}", UIKeyCommand.inputDelete]) func 刪除鍵刪掉選取的桿件(input: String) throws {
+        let editor = try makeEditor(example: "truss-roof")
+        editor.selection = .member(7)
+        try press(input, editor)
+        #expect(editor.model.members.allSatisfy { $0.id != 7 })
+        #expect(editor.canUndo)
+    }
+
+    @Test func 取消鍵取消選取() throws {
+        let editor = try makeEditor(example: "truss-roof")
+        editor.selection = .member(7)
+        try press(UIKeyCommand.inputEscape, editor)
+        #expect(editor.selection == nil)
+    }
+
+    // MARK: 版面改變時的視角
+
+    @Test(arguments: ["truss-braced-panel", "truss-roof"]) func 從結果切回編輯會重新符合視窗(id: String) throws {
+        let editor = EditorState(model: try #require(ExampleLibrary.example(id: id)).model, mode: .results)
+        let small = CGSize(width: 394, height: 223)
+        editor.canvasResized(to: CGSize(width: 394, height: 294))
+        editor.mode = .edit
+        editor.canvasResized(to: small)
+        let expected = EditorState(model: editor.model)
+        expected.canvasResized(to: small)
+        #expect(editor.viewport == expected.viewport)
+    }
+
+    @Test func 橫向的矮畫布放得下反力數值() throws {
+        let editor = EditorState(model: try #require(ExampleLibrary.example(id: "truss-braced-panel")).model, mode: .results)
+        editor.canvasResized(to: CGSize(width: 410, height: 277))
+        let support = editor.viewport.toScreen(x: 0, y: 0)
+        #expect(support.y + 82 + 7 <= 277)
+    }
+
+    @Test func 畫布大小沒變時切到結果也放得下水平反力() throws {
+        let editor = makeEditor(.truss)
+        for (from, to) in [((0.0, 0.0), (3.0, 2.0)), ((3.0, 2.0), (6.0, 0.0))] {
+            tap(editor, from.0, from.1)
+            tap(editor, to.0, to.1)
+        }
+        editor.tool = .support
+        tap(editor, 0, 0)
+        tap(editor, 6, 0)
+        editor.tool = .load
+        tap(editor, 3, 2)
+        editor.zoomToFit()
+        #expect(try #require(editor.result).reactions.contains { abs($0.rx) > 1 })
+        editor.mode = .results
+        #expect(editor.viewport.toScreen(x: 0, y: 0).x >= 84 - 0.01)
+    }
+
+    @Test func 圖例換行不會移動自己放大的視角() throws {
+        let editor = EditorState(model: try #require(ExampleLibrary.example(id: "truss-warren")).model, mode: .results)
+        editor.canvasResized(to: CGSize(width: 393, height: 275))
+        editor.selection = .member(1)
+        editor.zoom(by: 4, around: CGPoint(x: 200, y: 140))
+        editor.pan(by: CGSize(width: -500, height: 60))
+        let before = editor.viewport
+        editor.canvasResized(to: CGSize(width: 393, height: 294))
+        #expect(editor.viewport.scale == before.scale)
+        #expect(editor.viewport.origin == before.origin)
     }
 }

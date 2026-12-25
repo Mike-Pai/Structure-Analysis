@@ -25,6 +25,7 @@ struct EditorView: View {
             .navigationTitle(name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
+            .background { toggleModeButton.keyboardShortcut("r").hidden() }
             .sheet(isPresented: $isAddingNode) { AddNodeSheet(editor: editor) }
             .sheet(isPresented: $isShowingHelp) { HelpSheet() }
             .confirmationDialog("清除這個模型的所有內容？", isPresented: $isConfirmingClear, titleVisibility: .visible) {
@@ -39,7 +40,13 @@ struct EditorView: View {
     @ViewBuilder private var content: some View {
         if usesSidePanel {
             HStack(spacing: 0) {
-                canvasColumn
+                VStack(spacing: 0) {
+                    canvasColumn
+                    if showsLegend {
+                        Divider()
+                        legend
+                    }
+                }
                 if showsSidePanel {
                     Divider()
                     VStack(spacing: 0) {
@@ -55,8 +62,13 @@ struct EditorView: View {
                     canvasColumn
                     if showsBottomPanel {
                         Divider()
-                        bottomPanelHeader
-                        panel.frame(height: max(proxy.size.height * (isPanelExpanded ? 0.72 : 0.42), 170))
+                        // 圖例的高度由可以捲動的面板讓出，畫布不會因此變小。
+                        VStack(spacing: 0) {
+                            if showsLegend { legend }
+                            bottomPanelHeader
+                            panel
+                        }
+                        .frame(height: max(proxy.size.height * (isPanelExpanded ? 0.72 : 0.42), 170) + 44)
                     }
                 }
             }
@@ -71,6 +83,21 @@ struct EditorView: View {
                 EditingControls(editor: editor) { isAddingNode = true }
             }
         }
+    }
+
+    // MARK: 圖例
+
+    private var showsLegend: Bool { editor.isResults && editor.result != nil }
+
+    /// 放在畫布外面，才不會蓋住支承反力。
+    private var legend: some View {
+        CanvasLegend(editor: editor)
+            .font(.caption.monospacedDigit())
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(uiColor: .systemBackground))
     }
 
     // MARK: 面板
@@ -147,20 +174,27 @@ struct EditorView: View {
             .accessibilityIdentifier("mode-picker")
         }
         ToolbarItemGroup(placement: .topBarTrailing) {
-            Button("還原", systemImage: "arrow.uturn.backward", action: editor.undo)
+            Button("還原", systemImage: "arrow.uturn.backward") { UIApplication.shared.performUnlessModal(editor.undo) }
                 .keyboardShortcut("z")
                 .disabled(!editor.canUndo || editor.isResults)
                 .accessibilityIdentifier("button-undo")
-            Button("重做", systemImage: "arrow.uturn.forward", action: editor.redo)
+            Button("重做", systemImage: "arrow.uturn.forward") { UIApplication.shared.performUnlessModal(editor.redo) }
                 .keyboardShortcut("z", modifiers: [.command, .shift])
                 .disabled(!editor.canRedo || editor.isResults)
                 .accessibilityIdentifier("button-redo")
             if usesSidePanel {
-                Button("檢閱器", systemImage: "sidebar.trailing") { showsSidePanel.toggle() }
+                Button("檢閱器", systemImage: "sidebar.trailing") { UIApplication.shared.performUnlessModal { showsSidePanel.toggle() } }
                     .keyboardShortcut("i", modifiers: [.command, .option])
                     .accessibilityIdentifier("button-inspector")
             }
             moreMenu
+        }
+    }
+
+    /// 選單和快速鍵共用。選單裡的按鈕要等選單打開才會註冊快速鍵，所以快速鍵另外掛在畫面上。
+    private var toggleModeButton: some View {
+        Button(editor.isResults ? "回到編輯" : "顯示結果", systemImage: editor.isResults ? "square.and.pencil" : "function") {
+            UIApplication.shared.performUnlessModal { editor.mode = editor.isResults ? .edit : .results }
         }
     }
 
@@ -186,10 +220,7 @@ struct EditorView: View {
                 }
             }
             Section {
-                Button(editor.isResults ? "回到編輯" : "顯示結果", systemImage: editor.isResults ? "square.and.pencil" : "function") {
-                    editor.mode = editor.isResults ? .edit : .results
-                }
-                .keyboardShortcut("r")
+                toggleModeButton
                 Button("說明", systemImage: "questionmark.circle") { isShowingHelp = true }
                     .accessibilityIdentifier("more-help")
             }

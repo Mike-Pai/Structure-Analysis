@@ -8,6 +8,8 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
     }
 
     @MainActor private func launch(seed: String? = nil, importing json: String? = nil) {
+        // 裝置會記得上次的方向，固定從直向開始，結果才一致。
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"]
         if let seed { app.launchArguments += ["-ui-testing-seed", seed] }
@@ -118,7 +120,8 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         assertExists("issue-row-0")
         XCTAssertTrue(element("issue-row-0").label.contains("結構不穩定"))
         element("issue-row-0").tap()
-        assertExists("field-node-x")
+        assertExists("inspector-title")
+        XCTAssertEqual(element("inspector-title").label, "節點 4")
     }
 
     @MainActor func test壞檔案顯示原因() {
@@ -154,6 +157,63 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         }
         assertExists("canvas-member-1")
         XCTAssertEqual(element("canvas-node-2").value as? String, "x 4.5 公尺")
+    }
+
+    /// 模擬器會漏掉第一次按下的修飾鍵，先送一個沒有作用的組合鍵。
+    @MainActor private func wakeKeyboard() {
+        for _ in 0..<2 { app.typeKey("j", modifierFlags: .command) }
+    }
+
+    @MainActor func test快速鍵不用先打開選單() {
+        launch()
+        assertExists("library-empty")
+        wakeKeyboard()
+        app.typeKey("n", modifierFlags: .command)
+        assertExists("tool-member")
+        app.typeKey("n", modifierFlags: [.command, .shift])
+        XCTAssertTrue(element("tool-member").waitForNonExistence(timeout: 5), "梁沒有桿件工具")
+        assertExists("tool-node")
+
+        launch(seed: "truss-roof")
+        element("library-row-0").tap()
+        assertExists("tool-select")
+        wakeKeyboard()
+        app.typeKey("r", modifierFlags: .command)
+        assertExists("results-selected")
+        app.typeKey("r", modifierFlags: .command)
+        assertExists("tool-select")
+    }
+
+    @MainActor func test對話框開著時快速鍵不會動到後面的畫面() {
+        launch(seed: "truss-roof")
+        element("library-row-0").tap()
+        assertExists("tool-select")
+        element("editor-more-menu").tap()
+        assertExists("more-help")
+        element("more-help").tap()
+        assertExists("help-sheet")
+        wakeKeyboard()
+        app.typeKey("r", modifierFlags: .command)
+        app.typeKey("n", modifierFlags: .command)
+        assertExists("help-sheet")
+        element("help-close").tap()
+        XCTAssertTrue(element("help-sheet").waitForNonExistence(timeout: 5))
+        assertExists("canvas-node-1")
+        XCTAssertFalse(element("results-selected").exists)
+        // 關掉之後要恢復作用，確認上面不是按鍵沒送到。
+        app.typeKey("r", modifierFlags: .command)
+        assertExists("results-selected")
+    }
+
+    @MainActor func test圖例不會蓋住畫布() {
+        launch(seed: "truss-roof")
+        element("library-row-0").tap()
+        showResults()
+        assertExists("canvas-legend")
+        XCTAssertFalse(element("canvas-legend").frame.intersects(element("canvas").frame))
+        guard element("panel-expand").exists else { return }
+        element("panel-expand").tap()
+        XCTAssertFalse(element("canvas-legend").frame.intersects(element("canvas").frame))
     }
 
     @MainActor func test系統無障礙稽核() throws {

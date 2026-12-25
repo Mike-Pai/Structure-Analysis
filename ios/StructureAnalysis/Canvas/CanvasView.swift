@@ -73,7 +73,9 @@ struct CanvasView: View {
                 if editor.canEdit, !editor.model.nodes.isEmpty { StatusPill(editor: editor) }
                 Spacer()
                 Button {
-                    if reduceMotion { editor.zoomToFit() } else { withAnimation(.easeInOut(duration: 0.25)) { editor.zoomToFit() } }
+                    UIApplication.shared.performUnlessModal {
+                        if reduceMotion { editor.zoomToFit() } else { withAnimation(.easeInOut(duration: 0.25)) { editor.zoomToFit() } }
+                    }
                 } label: {
                     Image(systemName: "arrow.up.left.and.down.right.magnifyingglass")
                         .frame(width: 44, height: 44)
@@ -84,25 +86,22 @@ struct CanvasView: View {
                 .accessibilityIdentifier("button-zoom-to-fit")
             }
             Spacer()
-            HStack {
-                Group {
-                    if editor.isResults, editor.result != nil {
-                        CanvasLegend(editor: editor)
-                    } else {
-                        Text("格線 \(ValueFormatter.string(editor.viewport.gridStep, unit: "m"))")
-                            .accessibilityIdentifier("canvas-grid-label")
-                    }
+            // 有結果時改由畫布外的圖例說明，畫布上不放會蓋住反力的東西。
+            if !editor.isResults || editor.result == nil {
+                HStack {
+                    Text("格線 \(ValueFormatter.string(editor.viewport.gridStep, unit: "m"))")
+                        .accessibilityIdentifier("canvas-grid-label")
+                        .font(.caption.monospacedDigit())
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .foregroundStyle(.primary)
+                        // 小字壓在格線上，用不透明底色才有足夠對比。
+                        .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 8))
+                    Spacer()
                 }
-                .font(.caption.monospacedDigit())
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .foregroundStyle(.primary)
-                // 小字壓在格線上，用不透明底色才有足夠對比。
-                .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 8))
-                Spacer()
+                .padding(.bottom, 16)
+                .allowsHitTesting(false)
             }
-            .padding(.bottom, 16)
-            .allowsHitTesting(false)
         }
         .padding(12)
         if editor.model.nodes.isEmpty {

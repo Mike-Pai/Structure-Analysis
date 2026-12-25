@@ -27,6 +27,8 @@ final class EditorState {
     private var hasPlacedViewport = false
     /// 視角仍是「符合視窗」的結果，使用者還沒有自己平移或縮放。
     private var isFitted = false
+    /// 上次調整畫布大小時的狀態。編輯與結果的版面不同，切換時一律視為大幅改變。
+    private var lastLayoutMode: EditorMode?
     private(set) var drag: CanvasDrag?
 
     var showsReactions = true
@@ -124,6 +126,8 @@ final class EditorState {
         drag = nil
         cursorX = nil
         showsModelCheck = false
+        // 結果要多留反力的空間。切換前後畫布可能一樣大，不能只靠 canvasResized。
+        if hasPlacedViewport, isFitted { zoomToFit() }
     }
 
     private func toolChanged() {
@@ -491,18 +495,23 @@ final class EditorState {
         guard size.width > 1, size.height > 1, size != viewport.size else { return }
         guard hasPlacedViewport else {
             hasPlacedViewport = true
+            lastLayoutMode = mode
             viewport.size = size
             if model.nodes.isEmpty { viewport.reset(for: kind) } else { zoomToFit() }
             return
         }
-        let isMajorChange = size.width != viewport.size.width || abs(size.height - viewport.size.height) > 80
-        viewport.resize(to: size)
+        let isMajorChange =
+            mode != lastLayoutMode || size.width != viewport.size.width || abs(size.height - viewport.size.height) > 80
+        lastLayoutMode = mode
+        viewport.resize(to: size, keepsCenter: isMajorChange)
         if isFitted, isMajorChange {
             zoomToFit()
-        } else if isResults, let bounds = model.bounds, !viewport.shows(bounds, margin: fitPadding.applying(.init(scaleX: 0.8, y: 0.8))) {
+        } else if isResults, isFitted || isMajorChange, let bounds = model.bounds,
+            !viewport.shows(bounds, margin: fitPadding.applying(.init(scaleX: 0.8, y: 0.8)))
+        {
             zoomToFit()
         }
-        revealSelection()
+        if canEdit || isMajorChange { revealSelection() }
     }
 
     func zoomToFit() {
@@ -528,7 +537,9 @@ final class EditorState {
     private var fitPadding: CGSize {
         let hasHorizontalForce =
             model.loads.contains { $0.fx != 0 } || (isResults && result?.reactions.contains { abs($0.rx) > 1e-9 } == true)
-        return CGSize(width: hasHorizontalForce ? 84 : 48, height: min(88, viewport.size.height * 0.28))
+        // 反力的數值畫在支承下方 82 pt。畫布太矮、怎麼留都放不下時，優先讓模型夠大。
+        let height = isResults && viewport.size.height >= 240 ? 90 : min(88, viewport.size.height * 0.28)
+        return CGSize(width: hasHorizontalForce ? 84 : 48, height: height)
     }
 
     func revealSelection() {

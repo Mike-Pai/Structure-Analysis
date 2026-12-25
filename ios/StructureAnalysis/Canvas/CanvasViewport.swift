@@ -79,10 +79,10 @@ struct CanvasViewport: Equatable {
         origin = CGPoint(x: anchor.x - world.x * newScale, y: anchor.y + world.y * newScale)
     }
 
-    /// 面板開合時，可見區中心的世界座標不變；只差一列工具選項時完全不動，避免畫面跳動。
-    mutating func resize(to newSize: CGSize) {
+    /// 版面大幅改變時，可見區中心的世界座標不變；只差一列工具選項或圖例時高度方向不動，避免畫面跳動。
+    mutating func resize(to newSize: CGSize, keepsCenter: Bool) {
         origin.x += (newSize.width - size.width) / 2
-        if abs(newSize.height - size.height) > 80 { origin.y += (newSize.height - size.height) / 2 }
+        if keepsCenter { origin.y += (newSize.height - size.height) / 2 }
         size = newSize
     }
 

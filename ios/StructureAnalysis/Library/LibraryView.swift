@@ -64,9 +64,8 @@ struct LibraryView: View {
         ToolbarItem(placement: .topBarTrailing) {
             Menu("新增", systemImage: "plus") {
                 Section {
-                    Button("新增桁架") { create(.truss) }.keyboardShortcut("n").accessibilityIdentifier("library-new-truss")
-                    Button("新增梁") { create(.beam) }.keyboardShortcut("n", modifiers: [.command, .shift]).accessibilityIdentifier(
-                        "library-new-beam")
+                    Button("新增桁架") { create(.truss) }.accessibilityIdentifier("library-new-truss")
+                    Button("新增梁") { create(.beam) }.accessibilityIdentifier("library-new-beam")
                 }
                 Section {
                     Button("範例…") { isShowingExamples = true }.accessibilityIdentifier("library-open-examples")
