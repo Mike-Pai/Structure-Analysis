@@ -1,6 +1,36 @@
 {
   "sourceLanguage": "zh-Hant",
   "strings": {
+    "%@ MPa，容許值的 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ MPa, %@ of allowable"
+          }
+        }
+      }
+    },
+    "%@ mm（跨徑的 1/%@）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mm (span/%@)"
+          }
+        }
+      }
+    },
+    "%@ mm，限制的 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mm, %@ of limit"
+          }
+        }
+      }
+    },
     "%@ 副本": {
       "localizations": {
         "en": {
@@ -91,6 +121,26 @@
         }
       }
     },
+    "%@（未通過檢查）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (failed check)"
+          }
+        }
+      }
+    },
+    "%lld × %lld 格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld cells"
+          }
+        }
+      }
+    },
     "%lld 個問題": {
       "localizations": {
         "en": {
@@ -109,6 +159,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld 支": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
@@ -142,6 +202,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "3-4-5 Triangle Truss"
+          }
+        }
+      }
+    },
+    "AI 在這種格點上訓練過。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI was trained on this grid."
+          }
+        }
+      }
+    },
+    "AI 在這組條件下蓋不出合格的橋。你還是可以把它加入模型，自己修改後再計算。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI couldn’t build a passing bridge for these conditions. You can still add it to your models and fix it yourself."
+          }
+        }
+      }
+    },
+    "AI 沒有在這種格點上訓練過，只在訓練完之後考過一次，那一次蓋出來的橋合格。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI wasn’t trained on this grid. It was tested on it once after training, and that bridge passed."
+          }
+        }
+      }
+    },
+    "AI 載入失敗，沒辦法蓋橋。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI couldn’t be loaded, so the bridge can’t be built."
           }
         }
       }
@@ -558,6 +658,16 @@
         }
       }
     },
+    "加入模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Model"
+          }
+        }
+      }
+    },
     "加入節點": {
       "localizations": {
         "en": {
@@ -810,6 +920,16 @@
         }
       }
     },
+    "固定的條件": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed Conditions"
+          }
+        }
+      }
+    },
     "固定端": {
       "localizations": {
         "en": {
@@ -826,6 +946,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fixed support (acts as a pin in a truss)"
+          }
+        }
+      }
+    },
+    "圓圈是可以放節點的位置。AI 會在相鄰的節點之間一支一支放桿件，橋一合格就停。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Circles mark where nodes can go. The AI places members between neighboring nodes one at a time and stops as soon as the bridge passes."
           }
         }
       }
@@ -960,6 +1090,26 @@
         }
       }
     },
+    "容許應力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowable stress"
+          }
+        }
+      }
+    },
+    "尺寸與材料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size and Material"
+          }
+        }
+      }
+    },
     "屋頂桁架": {
       "localizations": {
         "en": {
@@ -976,6 +1126,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Left end %@"
+          }
+        }
+      }
+    },
+    "左端鉸支承、右端滾支承": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin at left, roller at right"
           }
         }
       }
@@ -1036,6 +1196,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removed the support from node %lld"
+          }
+        }
+      }
+    },
+    "已經放了 %lld 支桿件…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placed %lld members…"
           }
         }
       }
@@ -1180,6 +1350,16 @@
         }
       }
     },
+    "所有桿件用同一種斷面和材料；拉、壓的容許應力相同。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All members share one section and material. The allowable stress is the same in tension and compression."
+          }
+        }
+      }
+    },
     "拉": {
       "localizations": {
         "en": {
@@ -1236,6 +1416,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy All Results"
+          }
+        }
+      }
+    },
+    "撓度限制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflection limit"
           }
         }
       }
@@ -1440,12 +1630,52 @@
         }
       }
     },
+    "最大應力": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max stress"
+          }
+        }
+      }
+    },
+    "有桿件的應力超過容許值。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A member’s stress exceeds the allowable stress."
+          }
+        }
+      }
+    },
+    "有載重點或支承沒有接到桿件。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A loaded node or a support isn’t connected to a member."
+          }
+        }
+      }
+    },
     "格線 %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Grid %@"
+          }
+        }
+      }
+    },
+    "格點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid"
           }
         }
       }
@@ -1556,6 +1786,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Member Forces"
+          }
+        }
+      }
+    },
+    "桿件數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Members"
+          }
+        }
+      }
+    },
+    "桿件總長": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total member length"
           }
         }
       }
@@ -1760,6 +2010,36 @@
         }
       }
     },
+    "橋面 %lld 個節點，各 %@ kN 向下": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld deck nodes, %@ kN down each"
+          }
+        }
+      }
+    },
+    "橋面最大撓度": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max deck deflection"
+          }
+        }
+      }
+    },
+    "橋面的撓度超過限制。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The deck deflection exceeds the limit."
+          }
+        }
+      }
+    },
     "檔案中有節點被指定了多個支承。": {
       "localizations": {
         "en": {
@@ -1810,6 +2090,16 @@
         }
       }
     },
+    "檢查結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Results"
+          }
+        }
+      }
+    },
     "檢閱器": {
       "localizations": {
         "en": {
@@ -1840,12 +2130,32 @@
         }
       }
     },
+    "每格邊長": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cell size"
+          }
+        }
+      }
+    },
     "每跨 4 m，跨中各受 10 kN。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Two 4 m spans, 10 kN at each midspan."
+          }
+        }
+      }
+    },
+    "沒有通過檢查": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed the Check"
           }
         }
       }
@@ -2310,6 +2620,16 @@
         }
       }
     },
+    "結構不穩定，算不出內力。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The structure is unstable, so member forces can’t be computed."
+          }
+        }
+      }
+    },
     "結構畫布": {
       "localizations": {
         "en": {
@@ -2360,6 +2680,36 @@
         }
       }
     },
+    "自動蓋橋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto Design"
+          }
+        }
+      }
+    },
+    "自動蓋橋 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto Design %@"
+          }
+        }
+      }
+    },
+    "自動蓋橋…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto Design…"
+          }
+        }
+      }
+    },
     "自訂角度": {
       "localizations": {
         "en": {
@@ -2376,6 +2726,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warren Truss"
+          }
+        }
+      }
+    },
+    "蓋橋的過程出錯了，請再試一次。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong while building. Try again."
           }
         }
       }
@@ -2570,6 +2930,16 @@
         }
       }
     },
+    "跨徑 × 高度上限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Span × max height"
+          }
+        }
+      }
+    },
     "軸力　%@": {
       "localizations": {
         "en": {
@@ -2700,6 +3070,36 @@
         }
       }
     },
+    "這幾項不能改。載重是桿件容許軸力（容許應力 × 斷面積）的 %@，這是 AI 在這種格點上學的比例。撓度限制由容許應力和 E 換算，用鋼的數值時大約是跨徑的 1/800。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These can’t be changed. The load is %@ of a member’s allowable axial force (allowable stress × area), the ratio the AI learned on this grid. The deflection limit follows from the allowable stress and E; with values for steel it’s about span/800."
+          }
+        }
+      }
+    },
+    "這是用這個 App 的分析重新算的，條件是下面的載重、容許應力和撓度限制。沒有檢查受壓桿件的挫屈，也沒有算自重和移動載重。鋼重用密度 7.85 t/m³ 算，不含接頭。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recomputed with this app’s own analysis, using the load, allowable stress, and deflection limit below. Buckling of compression members, self-weight, and moving loads aren’t checked. Steel weight uses a density of 7.85 t/m³ and excludes connections."
+          }
+        }
+      }
+    },
+    "通過檢查": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed the Check"
+          }
+        }
+      }
+    },
     "連接": {
       "localizations": {
         "en": {
@@ -2790,6 +3190,16 @@
         }
       }
     },
+    "邊長": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cell size"
+          }
+        }
+      }
+    },
     "重做": {
       "localizations": {
         "en": {
@@ -2820,12 +3230,32 @@
         }
       }
     },
+    "重新蓋一次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build Again"
+          }
+        }
+      }
+    },
     "鉸支承": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pin"
+          }
+        }
+      }
+    },
+    "鋼重": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steel weight"
           }
         }
       }
@@ -2866,6 +3296,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Length, displacement"
+          }
+        }
+      }
+    },
+    "開始蓋橋": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build Bridge"
           }
         }
       }

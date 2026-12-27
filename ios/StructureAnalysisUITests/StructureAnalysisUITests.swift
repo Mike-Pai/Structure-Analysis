@@ -7,12 +7,13 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor private func launch(seed: String? = nil, importing json: String? = nil) {
+    @MainActor private func launch(seed: String? = nil, importing json: String? = nil, arguments: [String] = []) {
         // 裝置會記得上次的方向，固定從直向開始，結果才一致。
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-ui-testing", "-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_TW"]
         if let seed { app.launchArguments += ["-ui-testing-seed", seed] }
+        app.launchArguments += arguments
         if let json { app.launchEnvironment["UI_TESTING_IMPORT_JSON"] = json }
         app.launch()
     }
@@ -216,6 +217,90 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         XCTAssertFalse(element("canvas-legend").frame.intersects(element("canvas").frame))
     }
 
+    /// 元素的標籤和值接在一起：表單裡「標題＋內容」的一列，內容有時在標籤、有時在值。
+    @MainActor private func text(of identifier: String) -> String {
+        let target = element(identifier)
+        return [target.label, target.value as? String ?? ""].joined(separator: " ")
+    }
+
+    @MainActor func test自動蓋橋蓋出通過檢查的桁架() throws {
+        launch()
+        element("library-empty-auto-design").tap()
+        assertExists("auto-design-run")
+        // 工具列的按鈕外面多包一層，要指定是按鈕才讀得到能不能按。
+        XCTAssertFalse(app.buttons["auto-design-add"].isEnabled, "還沒蓋之前不能加入")
+        try audit(disabled: ["auto-design-add"], scrollArea: "auto-design-form")
+        // 預設 A = 50 cm²、容許應力 140 MPa：桿件的容許軸力 700 kN，這種格點的載重是它的 66%。
+        element("auto-design-form").swipeUp()
+        assertExists("auto-design-deflection-limit")
+        XCTAssertTrue(text(of: "auto-design-load").contains("462 kN"), text(of: "auto-design-load"))
+        XCTAssertTrue(text(of: "auto-design-deflection-limit").contains("25 mm"), text(of: "auto-design-deflection-limit"))
+        XCTAssertTrue(text(of: "auto-design-deflection-limit").contains("1/800"), text(of: "auto-design-deflection-limit"))
+
+        // 蓋好之後畫面會回到最上面，看得到圖和結論。
+        element("auto-design-run").tap()
+        assertExists("auto-design-pass")
+        XCTAssertTrue(text(of: "auto-design-stress-result").contains("容許值的 93%"), text(of: "auto-design-stress-result"))
+        XCTAssertTrue(text(of: "auto-design-members-result").contains("22 支"), text(of: "auto-design-members-result"))
+        try audit(scrollArea: "auto-design-form")
+
+        // 加入之後直接看結果：三個節點各 462 kN，左右對稱，兩個支承各 693 kN。
+        element("auto-design-add").tap()
+        assertExists("results-reaction-1")
+        XCTAssertTrue(element("results-reaction-1").label.contains("Ry 693 kN"), element("results-reaction-1").label)
+        assertExists("canvas-member-22")
+        XCTAssertFalse(element("canvas-member-23").exists)
+    }
+
+    @MainActor func test自動蓋橋會用還在輸入的數值() {
+        launch()
+        element("library-empty-auto-design").tap()
+        let field = app.textFields["auto-design-area"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("100")
+        // 沒有按「完成」就直接開始：欄位先提交，橋照畫面上的 100 cm² 蓋。
+        element("auto-design-run").tap()
+        assertExists("auto-design-pass")
+        // 斷面加倍，載重跟著加倍，應力的比例不變。
+        XCTAssertTrue(text(of: "auto-design-stress-result").contains("容許值的 93%"), text(of: "auto-design-stress-result"))
+        // 蓋好之後畫面回到最上面，往下捲才看得到條件。
+        element("auto-design-form").swipeUp()
+        element("auto-design-form").swipeUp()
+        assertExists("auto-design-load")
+        XCTAssertTrue(text(of: "auto-design-load").contains("924 kN"), text(of: "auto-design-load"))
+        XCTAssertEqual(field.value as? String, "100")
+
+        // 改了條件，上一次的結果就不算數。
+        let cell = app.textFields["auto-design-cell"]
+        cell.tap()
+        cell.typeText("4\n")
+        XCTAssertFalse(app.buttons["auto-design-add"].isEnabled)
+        XCTAssertFalse(element("auto-design-pass").exists)
+    }
+
+    @MainActor func test自動蓋橋沒通過檢查時明白告知() throws {
+        // 換成照編號放桿件的替身：在 6 × 3 格會放到沒有桿件可以放，應力還是超過。
+        launch(arguments: ["-ui-testing-index-order-policy"])
+        element("library-empty-auto-design").tap()
+        assertExists("auto-design-preset")
+        element("auto-design-preset").tap()
+        app.buttons["6 × 3 格"].firstMatch.tap()
+        element("auto-design-run").tap()
+        assertExists("auto-design-fail")
+        XCTAssertFalse(element("auto-design-pass").exists)
+        XCTAssertTrue(element("auto-design-fail").label.contains("沒有通過檢查"), element("auto-design-fail").label)
+        XCTAssertTrue(element("auto-design-fail").label.contains("應力超過容許值"), element("auto-design-fail").label)
+        XCTAssertTrue(text(of: "auto-design-stress-result").contains("容許值的 110%"), text(of: "auto-design-stress-result"))
+        try audit(scrollArea: "auto-design-form")
+
+        // 還是可以加入，名稱會標出沒通過。
+        element("auto-design-add").tap()
+        assertExists("canvas-member-63")
+        let title = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "未通過檢查")).firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+    }
+
     @MainActor func test系統無障礙稽核() throws {
         launch(seed: "beam-two-span,truss-warren")
         assertExists("library-row-0")
@@ -233,10 +318,19 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
 
     /// 對比、觸控範圍、文字截斷、元素說明都檢查。
     /// 「接近標準」的對比只出現在系統的次要文字色與強調色，沿用系統樣式，不算失敗。
-    @MainActor private func audit() throws {
+    ///
+    /// - Parameters:
+    ///   - disabled: 這時候不能按的按鈕。停用的控制項本來就是淡色，不要求對比。
+    ///   - scrollArea: 可以捲動的區域。被它的邊緣切到一半的文字只露出半行、邊緣還會淡出，不檢查對比。
+    @MainActor private func audit(disabled: Set<String> = [], scrollArea: String? = nil) throws {
+        let visible = scrollArea.map { element($0).frame }
         try app.performAccessibilityAudit(for: [.contrast, .hitRegion, .sufficientElementDescription, .textClipped, .trait]) { issue in
             // 沒有對應元素的回報無從判斷是哪裡，也略過。
             guard let element = issue.element, !issue.compactDescription.contains("nearly passed") else { return true }
+            if issue.auditType == .contrast {
+                if disabled.contains(element.identifier) { return true }
+                if let visible, visible.intersects(element.frame), !visible.contains(element.frame) { return true }
+            }
             print("AUDIT: \(issue.compactDescription) \(element.identifier) \(element.label) \(element.frame)")
             return false
         }

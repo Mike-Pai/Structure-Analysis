@@ -14,6 +14,7 @@
 - 支承：鉸支承、滾支承、固定端。載重：節點上的集中力與彎矩。
 - 每支桿件可以設定 E、A、I。
 - 模型有問題時說明原因並帶你到出錯的地方，例如結構不穩定、支承不足、桿件重疊。
+- 自動蓋橋：選好格點、尺寸和材料，由訓練好的神經網路把桁架橋蓋出來，再用 App 自己的分析檢查。說明見 [docs/自動蓋橋.md](docs/自動蓋橋.md)。
 - 還原與重做、縮放與平移、範例、自動儲存、匯入與分享模型檔、分享結果圖片。
 - iPhone 與 iPad、直向與橫向、深色模式、動態字級、VoiceOver、繁體中文與英文。
 
@@ -37,8 +38,9 @@ open ios/StructureAnalysis.xcodeproj
 | `ios/StructureKit` | Swift 計算核心，不依賴介面，可以單獨測試 |
 | `android/core` | Java 計算核心，和 Swift 版算出相同結果；目前沒有 Android 介面 |
 | `tools/reference` | Python 參考解，用來產生測試基準 |
-| `fixtures` | 三份核心共用的 70 個測試案例 |
-| `docs` | [優化報告](docs/優化報告.md)、[審查明細](docs/審查明細.md)、[計算核心規格](docs/計算核心規格.md) |
+| `tools/rl_export` | 把自動蓋橋的網路從 PyTorch 轉成 Core ML，並和原本的輸出比對 |
+| `fixtures` | 三份核心共用的 70 個測試案例，以及自動蓋橋的比對基準 |
+| `docs` | [優化報告](docs/優化報告.md)、[審查明細](docs/審查明細.md)、[計算核心規格](docs/計算核心規格.md)、[自動蓋橋](docs/自動蓋橋.md) |
 | `legacy` | 2019 年的 Android 原型，只做保存，無法建置 |
 | `report` | 原專案的成果報告（拿掉封面與評語兩頁）與海報 |
 

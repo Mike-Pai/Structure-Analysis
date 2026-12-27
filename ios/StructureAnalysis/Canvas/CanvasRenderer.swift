@@ -74,6 +74,8 @@ struct RenderOptions {
     var showsGrid = true
     var isThumbnail = false
     var showsNumbers = true
+    /// 載重的箭頭旁邊要不要寫數值。圖很小、載重又都一樣時關掉，數值另外用文字說明。
+    var showsLoadValues = true
     var selection: Selection?
     var memberStart: Int?
     var rubberBand: (from: CGPoint, to: CGPoint)?
@@ -309,7 +311,7 @@ struct CanvasRenderer {
                 abs(direction.dx) > 0.7
                 ? CGPoint(x: tail.x + direction.dx * 18, y: min(tail.y, end.y) - 15)
                 : CGPoint(x: tail.x - direction.dx * 20, y: tail.y - direction.dy * 10)
-            addValue(ValueFormatter.string(size, unit: "kN"), at: text)
+            if options.showsLoadValues { addValue(ValueFormatter.string(size, unit: "kN"), at: text) }
         }
         if load.m != 0 {
             drawMoment(

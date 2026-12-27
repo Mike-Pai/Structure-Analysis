@@ -10,6 +10,7 @@ struct LibraryView: View {
     let importFile: (URL) -> Void
 
     @State private var isShowingExamples = false
+    @State private var isShowingAutoDesign = false
     @State private var isShowingHelp = false
     @State private var isImporting = false
     @State private var renaming: UUID?
@@ -35,6 +36,12 @@ struct LibraryView: View {
             ExamplesSheet { example in
                 isShowingExamples = false
                 open(library.add(example.model, name: ExampleCatalog.title(for: example)).id, .results)
+            }
+        }
+        .sheet(isPresented: $isShowingAutoDesign) {
+            AutoDesignSheet { design in
+                isShowingAutoDesign = false
+                open(library.add(design.model, name: AutoDesignText.modelName(design)).id, .results)
             }
         }
         .sheet(isPresented: $isShowingHelp) { HelpSheet() }
@@ -68,6 +75,9 @@ struct LibraryView: View {
                     Button("新增梁") { create(.beam) }.accessibilityIdentifier("library-new-beam")
                 }
                 Section {
+                    Button("自動蓋橋…") { isShowingAutoDesign = true }.accessibilityIdentifier("library-auto-design")
+                }
+                Section {
                     Button("範例…") { isShowingExamples = true }.accessibilityIdentifier("library-open-examples")
                     Button("從檔案匯入…") { isImporting = true }.accessibilityIdentifier("library-import")
                 }
@@ -95,6 +105,12 @@ struct LibraryView: View {
                     Text("新增梁").frame(maxWidth: 220)
                 }
                 .buttonStyle(.bordered).accessibilityIdentifier("library-empty-new-beam")
+                Button {
+                    isShowingAutoDesign = true
+                } label: {
+                    Text("自動蓋橋").frame(maxWidth: 220)
+                }
+                .buttonStyle(.bordered).accessibilityIdentifier("library-empty-auto-design")
                 Button {
                     isShowingExamples = true
                 } label: {

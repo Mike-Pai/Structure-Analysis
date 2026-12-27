@@ -15,6 +15,8 @@ struct LaunchOptions {
     var isTesting = false
     var seeds: [String] = []
     var importJSON: String?
+    /// 自動蓋橋改用照編號放桿件的替身模型，用來測試「沒有通過檢查」的畫面。
+    var usesIndexOrderPolicy = false
 
     static let current: LaunchOptions = {
         var options = LaunchOptions()
@@ -25,6 +27,7 @@ struct LaunchOptions {
                 options.seeds = arguments[index + 1].split(separator: ",").map(String.init)
             }
             options.importJSON = ProcessInfo.processInfo.environment["UI_TESTING_IMPORT_JSON"]
+            options.usesIndexOrderPolicy = arguments.contains("-ui-testing-index-order-policy")
         #endif
         return options
     }()

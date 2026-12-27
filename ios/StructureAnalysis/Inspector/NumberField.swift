@@ -8,6 +8,8 @@ struct NumberField: View {
     let identifier: String
     /// 回傳錯誤訊息；`nil` 表示可接受。
     var validate: (Double) -> String? = { _ in nil }
+    /// 開始或結束輸入時呼叫；結束時已經提交過了。畫面上有「用目前的數值去做事」的按鈕時，用它確認數值都提交了。
+    var editingChanged: (Bool) -> Void = { _ in }
     let commit: (Double) -> Void
 
     @State private var text = ""
@@ -45,7 +47,10 @@ struct NumberField: View {
         .onTapGesture { isFocused = true }
         .onAppear { text = ValueFormatter.editable(value) }
         .onChange(of: value) { text = ValueFormatter.editable(value) }
-        .onChange(of: isFocused) { _, focused in if !focused { finish() } }
+        .onChange(of: isFocused) { _, focused in
+            if !focused { finish() }
+            editingChanged(focused)
+        }
         .onChange(of: error) { _, message in
             if isFocused, let message { AccessibilityNotification.Announcement(message).post() }
         }

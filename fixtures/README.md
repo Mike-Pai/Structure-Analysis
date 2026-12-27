@@ -104,3 +104,20 @@ python3 -B tools/reference/structure_ref.py < model.json  # 對單一模型印�
   只有被忽略的載重（未連接節點上的、桁架的 `m`、梁的 `fx`）時是否算 `noLoads`（參考解算）。
 - 梁上的 `rollerY` 節點仍有一筆全為 0 的反力（`beam-roller-y-ineffective`），
   依據是規格「每個有支承且有連到桿件的節點回報一筆反力」。
+
+## 自動蓋橋的比對基準
+
+`auto_design.json` 和上面的 `cases.json` 無關，只有 Swift 用。它記錄 RL 專案原本的程式（PyTorch）
+在八種格點上蓋橋的過程，Swift 的蓋橋環境和轉成 Core ML 的網路要跟它一致。
+由 `tools/rl_export/make_reference.py` 產生，**不要手動編輯**；做法見 [tools/rl_export/README.md](../tools/rl_export/README.md)。
+
+- `model`：權重檔的名稱、SHA-256、參數數量，以及產生時的 PyTorch 版本。
+- `problem`：訓練題目用的數字（沒有單位）：E、A、容許應力、撓度限制 ÷ 跨徑。
+- `specs`：八種格點。每一種有：
+  - `nx`、`ny`、`load`、`pairs`（候選桿件兩端的節點，順序就是網路輸出的順序）、
+    `partner`（和它交叉的另一條對角線，沒有是 −1）、`mechEmpty`（空橋的機構數）。
+  - `greedy`：每一步放分數最高的桿件蓋出來的橋；`random`：兩座隨機選合法桿件蓋出來的橋。
+    每座橋有 `actions`（每一步放哪一根）、`globs`（網路看到的整座橋的 4 個數，第 0 筆是空橋）、
+    `mech`、`util`、`disp`（每一步之後的機構數、利用率、撓度比；還沒求解時是 `null`）、
+    `status`、`mass`、`members`、`bits`。
+  - `logits`：4 個狀態下，網路對每根候選桿件算出的分數（`values`）和它選的桿件（`best`）。
