@@ -3,6 +3,7 @@ import SwiftUI
 
 /// 自動蓋橋：定好格點、尺寸與材料，讓訓練好的網路把桁架蓋出來，再用 App 自己的分析檢查。
 ///
+/// 網路算一座橋不到一秒，所以算完之後照它放的順序一支一支畫出來，讓人看得到過程；可以跳過。
 /// 第一版的支承固定是左端鉸支承、右端滾支承；載重是網路學過的比例，不能改。
 /// 介面上的「模型」是指結構模型，所以訓練好的網路在介面上一律叫「AI」。
 struct AutoDesignSheet: View {
@@ -30,6 +31,11 @@ struct AutoDesignSheet: View {
             preset: preset, cellSize: cellSize, area: area, elasticModulus: elasticModulus, allowableStress: allowableStress)
     }
 
+    /// 正在播放過程的那座橋，和已經畫出來的支數。
+    private var playing: (design: BridgeDesign, shown: Int)? {
+        if case .playing(let design, let shown) = session.phase { (design, shown) } else { nil }
+    }
+
     var body: some View {
         NavigationStack {
             // 按鈕列放在表單下面、不疊在表單上：捲到底邊的那一列會被表單切掉，不會有半行字露在按鈕列後面。
@@ -48,8 +54,11 @@ struct AutoDesignSheet: View {
                         let field = note.object as? UITextField
                         Task { field?.selectAll(nil) }
                     }
-                    // 蓋好之後回到最上面，圖和結論才看得到。對齊底邊會超出內容的頂端，系統會停在最上面原本的位置；
-                    // 對齊頂邊的話，圖會貼到標題列下面。
+                    // 一開始蓋就回到最上面，才看得到過程；蓋好時再回去一次，圖和結論才看得到。
+                    // 對齊底邊會超出內容的頂端，系統會停在最上面原本的位置；對齊頂邊的話，圖會貼到標題列下面。
+                    .onChange(of: session.isBusy) { _, isBusy in
+                        if isBusy { withAnimation { proxy.scrollTo(Self.topID, anchor: .bottom) } }
+                    }
                     .onChange(of: session.design) { _, design in
                         if design != nil { withAnimation { proxy.scrollTo(Self.topID, anchor: .bottom) } }
                     }
@@ -82,15 +91,58 @@ struct AutoDesignSheet: View {
 
     private var drawingSection: some View {
         Section {
-            ModelDrawing(model: session.design?.model ?? AutoDesignText.outline(request), options: AutoDesignText.drawing, padding: 34)
+            drawing
                 .frame(height: 210)
                 .frame(maxWidth: .infinity)
+            if let playing { progress(playing.design, shown: playing.shown) }
             if let design = session.design { verdict(design.check) }
         } footer: {
             if session.design == nil {
                 Text("圓圈是可以放節點的位置。AI 會在相鄰的節點之間一支一支放桿件，橋一合格就停。")
             }
         }
+    }
+
+    /// 還沒蓋：格點的示意圖。播放過程：示意圖加上已經放的桿件，剛放的那一支標出來。蓋好：成品。
+    ///
+    /// 三種圖都照整個格點的範圍取景：成品沒用到最上面幾排的時候，播完換成成品，橋才不會跳位置。
+    private var drawing: ModelDrawing {
+        var options = AutoDesignText.drawing
+        let model: StructureModel
+        let outline: StructureModel
+        if let design = session.design {
+            model = design.model
+            outline = AutoDesignText.outline(design.request)
+        } else if let playing {
+            // 示意圖裡桿件的編號就是放的順序，所以剛放的那一支是第 shown 號。
+            if playing.shown > 0 { options.selection = .member(playing.shown) }
+            model = AutoDesignText.outline(playing.design.request, placed: playing.design.placed.prefix(playing.shown))
+            outline = model
+        } else {
+            model = AutoDesignText.outline(request)
+            outline = model
+        }
+        return ModelDrawing(model: model, options: options, padding: 34, frame: outline.bounds)
+    }
+
+    /// 播放過程時的進度：放到第幾支，和放完這一支之後橋的狀態。
+    private func progress(_ design: BridgeDesign, shown: Int) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("已放 \(shown)／\(design.steps.count) 支").font(.headline).monospacedDigit()
+                Spacer(minLength: 12)
+                if shown > 0 {
+                    Text(verbatim: AutoDesignText.state(design.steps[shown - 1]))
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+            ProgressView(value: Double(shown), total: Double(design.steps.count))
+                .accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("auto-design-step")
     }
 
     /// 結論。綠色和紅色只用在圖示：系統的綠、紅配白底對比不夠，文字用一般的顏色才看得清楚。
@@ -224,23 +276,34 @@ struct AutoDesignSheet: View {
                     .foregroundStyle(.red)
                     .accessibilityIdentifier("auto-design-error")
             }
-            Button(action: start) {
-                Group {
-                    if case .running(let placed) = session.phase {
-                        HStack(spacing: 10) {
-                            ProgressView()
-                            Text("已經放了 \(placed) 支桿件…")
-                        }
-                    } else {
-                        Label(session.design == nil ? "開始蓋橋" : "重新蓋一次", systemImage: "wand.and.stars")
-                    }
+            if playing != nil {
+                Button {
+                    session.skip()
+                } label: {
+                    Label("直接看結果", systemImage: "forward.end.fill").frame(maxWidth: .infinity, minHeight: 28)
                 }
-                .frame(maxWidth: .infinity, minHeight: 28)
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .accessibilityIdentifier("auto-design-skip")
+            } else {
+                Button(action: start) {
+                    Group {
+                        if session.phase == .running {
+                            HStack(spacing: 10) {
+                                ProgressView()
+                                Text("AI 正在算…")
+                            }
+                        } else {
+                            Label(session.design == nil ? "開始蓋橋" : "重新蓋一次", systemImage: "wand.and.stars")
+                        }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 28)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(session.phase == .running || !request.isValid)
+                .accessibilityIdentifier("auto-design-run")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(session.isRunning || !request.isValid)
-            .accessibilityIdentifier("auto-design-run")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
@@ -274,7 +337,10 @@ struct AutoDesignSheet: View {
 final class AutoDesignSession {
     enum Phase: Equatable {
         case idle
-        case running(placed: Int)
+        /// AI 正在算。
+        case running
+        /// 算好了，正在照 AI 放的順序一支一支畫出來；`shown` 是已經畫出來的支數。
+        case playing(BridgeDesign, shown: Int)
         case finished(BridgeDesign)
         case failed(String)
     }
@@ -282,45 +348,86 @@ final class AutoDesignSession {
     private(set) var phase = Phase.idle
     /// 進行中或已經完成的那一次用的條件。
     private(set) var request: BridgeDesignRequest?
-    /// 每開始或重設一次就加一，用來丟掉舊的那一次回報的進度和結果。
+    /// 每開始或重設一次就加一，用來丟掉舊的那一次的結果和播放。
     private var generation = 0
+    private var playback: Task<Void, Never>?
+    /// 播放的時間乘上這個倍數；測試用小的數字，不用真的等。
+    private let playbackScale: Double
 
-    /// 蓋好的橋；還沒蓋好時為 `nil`。
+    init(playbackScale: Double = 1) {
+        self.playbackScale = playbackScale
+    }
+
+    /// 蓋好、而且過程播完（或跳過）的橋；在那之前為 `nil`。
     var design: BridgeDesign? {
         if case .finished(let design) = phase { design } else { nil }
     }
 
-    var isRunning: Bool {
-        if case .running = phase { true } else { false }
+    /// 正在算，或正在播放過程。
+    var isBusy: Bool {
+        switch phase {
+        case .running, .playing: true
+        case .idle, .finished, .failed: false
+        }
     }
 
     func reset() {
+        playback?.cancel()
         generation += 1
         request = nil
         phase = .idle
     }
 
-    func run(_ request: BridgeDesignRequest, policy: AutoDesignRunner.PolicyKind = .trained) {
+    /// 開始蓋。`showsProcess` 為 `false` 時不播放過程，算好就直接顯示結果。
+    func run(_ request: BridgeDesignRequest, policy: AutoDesignRunner.PolicyKind = .trained, showsProcess: Bool = true) {
+        playback?.cancel()
         generation += 1
         let current = generation
         self.request = request
-        phase = .running(placed: 0)
+        phase = .running
         Task {
-            let outcome = await AutoDesignRunner.run(request, policy: policy) { [weak self] placed in
-                Task { @MainActor in self?.report(placed, generation: current) }
-            }
+            let outcome = await AutoDesignRunner.run(request, policy: policy)
             guard current == generation else { return }
             switch outcome {
-            case .success(let design): phase = .finished(design)
+            case .success(let design):
+                if showsProcess, !design.steps.isEmpty { play(design, generation: current) } else { phase = .finished(design) }
             case .failure(.modelUnavailable): phase = .failed(String(localized: "AI 載入失敗，沒辦法蓋橋。"))
             case .failure(.designFailed): phase = .failed(String(localized: "蓋橋的過程出錯了，請再試一次。"))
             }
         }
     }
 
-    private func report(_ placed: Int, generation: Int) {
-        guard generation == self.generation, case .running = phase else { return }
-        phase = .running(placed: placed)
+    /// 不看剩下的過程，直接顯示結果。
+    func skip() {
+        guard case .playing(let design, _) = phase else { return }
+        playback?.cancel()
+        phase = .finished(design)
+    }
+
+    /// 播放時相鄰兩支桿件隔多久：一支最多 0.2 秒；桿件多的橋隔得短一點，整段不超過 8 秒左右。
+    static func interval(for count: Int) -> Duration {
+        .seconds(max(0.03, min(0.2, 8 / Double(max(count, 1)))))
+    }
+
+    /// 開始播放前先停一下：畫面這時候正在捲回最上面。
+    private static let leadIn = Duration.seconds(0.5)
+    /// 最後一支放上去之後停一下，再換成成品和結論。
+    private static let hold = Duration.seconds(0.7)
+
+    private func play(_ design: BridgeDesign, generation current: Int) {
+        let count = design.steps.count
+        let interval = Self.interval(for: count) * playbackScale
+        phase = .playing(design, shown: 0)
+        playback = Task { [weak self, playbackScale] in
+            try? await Task.sleep(for: Self.leadIn * playbackScale)
+            for shown in 1...count {
+                guard let self, !Task.isCancelled, current == self.generation else { return }
+                self.phase = .playing(design, shown: shown)
+                try? await Task.sleep(for: shown == count ? Self.hold * playbackScale : interval)
+            }
+            guard let self, !Task.isCancelled, current == self.generation else { return }
+            self.phase = .finished(design)
+        }
     }
 }
 
@@ -348,11 +455,7 @@ nonisolated enum AutoDesignRunner {
         }
     }
 
-    static func run(
-        _ request: BridgeDesignRequest,
-        policy kind: PolicyKind = .trained,
-        progress: @escaping @Sendable (Int) -> Void
-    ) async -> Result<BridgeDesign, Failure> {
+    static func run(_ request: BridgeDesignRequest, policy kind: PolicyKind = .trained) async -> Result<BridgeDesign, Failure> {
         await Task.detached(priority: .userInitiated) {
             let policy: any BridgePolicy
             switch kind {
@@ -363,7 +466,7 @@ nonisolated enum AutoDesignRunner {
                 policy = IndexOrderPolicy()
             }
             do {
-                return .success(try BridgeDesigner.design(request, policy: policy, progress: progress))
+                return .success(try BridgeDesigner.design(request, policy: policy))
             } catch {
                 return .failure(.designFailed)
             }
@@ -401,6 +504,16 @@ enum AutoDesignText {
         }
     }
 
+    /// 播放過程時，放完一支之後橋的狀態。
+    static func state(_ step: BridgeStep) -> String {
+        guard let evaluation = step.evaluation else { return String(localized: "還不穩定") }
+        switch step.status {
+        case .pass: return String(localized: "合格")
+        case .overStressed: return String(localized: "應力是容許值的 \(percent(evaluation.utilization))")
+        default: return String(localized: "撓度是限制的 \(percent(evaluation.deflectionUtilization))")
+        }
+    }
+
     /// 正數，而且不超過上限。
     static func rule(_ symbol: String, limit: Double) -> (Double) -> String? {
         { value in
@@ -409,16 +522,25 @@ enum AutoDesignText {
         }
     }
 
-    /// 還沒蓋之前的示意圖：格點的節點、支承和載重，沒有桿件。
-    static func outline(_ request: BridgeDesignRequest) -> StructureModel {
+    /// 示意圖：格點上每一個可以放節點的位置、支承和載重，加上 `placed` 這幾根候選桿件。
+    ///
+    /// `placed` 是空的就是還沒蓋之前的樣子；播放過程時傳已經放的那幾根，桿件的編號是放的順序（從 1 開始）。
+    static func outline(_ request: BridgeDesignRequest, placed: some Sequence<Int> = EmptyCollection()) -> StructureModel {
         let grid = request.preset.grid
         let cell = request.isValid ? request.cellSize : 1
         let nodes = (0..<grid.nodeCount).map {
             Node(id: $0 + 1, x: Double(grid.column(of: $0)) * cell, y: Double(grid.row(of: $0)) * cell)
         }
+        let members = placed.enumerated().map { order, index in
+            let candidate = grid.candidates[index]
+            return Member(
+                id: order + 1, start: candidate.start + 1, end: candidate.end + 1,
+                elasticModulus: request.elasticModulus, area: request.area)
+        }
         return StructureModel(
             kind: .truss,
             nodes: nodes,
+            members: members,
             supports: [Support(node: grid.pinNode + 1, type: .pin), Support(node: grid.rollerNode + 1, type: .rollerX)],
             loads: grid.loadedNodes.map { NodalLoad(node: $0 + 1, fy: request.isValid ? -request.nodalLoad : -1) }
         )

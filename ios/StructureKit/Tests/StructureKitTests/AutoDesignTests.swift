@@ -182,11 +182,19 @@ struct AutoDesignTests {
 
     @Test(arguments: specs) func 蓋出來的橋是完整的模型而且通過檢查(spec: AutoDesignFixture.Spec) throws {
         let request = try request(spec)
-        var reported: [Int] = []
-        let design = try BridgeDesigner.design(request, policy: ReplayPolicy(spec.greedy.actions)) { reported.append($0) }
+        let design = try BridgeDesigner.design(request, policy: ReplayPolicy(spec.greedy.actions))
         #expect(design.placed == spec.greedy.actions)
-        #expect(reported == Array(1...spec.greedy.actions.count))
         #expect(design.check.passed)
+
+        // 過程的每一步都有紀錄，和把同樣的桿件一根一根放進環境的結果相同；橋一合格就停，所以只有最後一步合格。
+        var environment = BridgeEnvironment(request: request)
+        for step in design.steps {
+            environment.place(step.member)
+            #expect(step.mechanisms == environment.mechanisms && step.evaluation == environment.evaluation)
+        }
+        #expect(design.steps.first?.status == .unstable)
+        #expect(design.steps.last?.status == .pass)
+        #expect(design.steps.dropLast().allSatisfy { $0.status != .pass })
         #expect(design.check.memberCount == spec.greedy.members)
 
         let model = design.model
@@ -281,6 +289,8 @@ struct AutoDesignTests {
         #expect(isClose(try #require(design.check.evaluation).utilization, 1.1))
         // 81 根候選桿件裡有 18 對交叉的對角線，所以最多放 63 根。
         #expect(design.placed.count == 63 && design.model.members.count == 63)
+        #expect(design.steps.count == 63 && design.steps.last?.status == .overStressed)
+        #expect(design.steps.allSatisfy { $0.status != .pass })
 
         var environment = BridgeEnvironment(request: design.request)
         for index in design.placed { environment.place(index) }

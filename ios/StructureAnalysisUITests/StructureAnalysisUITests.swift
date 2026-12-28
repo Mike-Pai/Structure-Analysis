@@ -223,6 +223,12 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         return [target.label, target.value as? String ?? ""].joined(separator: " ")
     }
 
+    /// 自動蓋橋正在播放過程時，按「直接看結果」跳過。
+    @MainActor private func skipProcess(file: StaticString = #filePath, line: UInt = #line) {
+        assertExists("auto-design-skip", file: file, line: line)
+        element("auto-design-skip").tap()
+    }
+
     @MainActor func test自動蓋橋蓋出通過檢查的桁架() throws {
         launch()
         element("library-empty-auto-design").tap()
@@ -237,9 +243,15 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         XCTAssertTrue(text(of: "auto-design-deflection-limit").contains("25 mm"), text(of: "auto-design-deflection-limit"))
         XCTAssertTrue(text(of: "auto-design-deflection-limit").contains("1/800"), text(of: "auto-design-deflection-limit"))
 
-        // 蓋好之後畫面會回到最上面，看得到圖和結論。
+        // 一開始蓋，畫面就回到最上面，照 AI 放的順序一支一支畫出來：看得到放到第幾支，也可以跳過。
         element("auto-design-run").tap()
+        assertExists("auto-design-step")
+        XCTAssertTrue(text(of: "auto-design-step").contains("22 支"), text(of: "auto-design-step"))
+        XCTAssertTrue(element("auto-design-skip").exists)
+        XCTAssertFalse(app.buttons["auto-design-add"].isEnabled, "過程還沒播完不能加入")
+        // 不跳過：22 支大約 5 秒播完，換成成品和結論。
         assertExists("auto-design-pass")
+        XCTAssertFalse(element("auto-design-step").exists)
         XCTAssertTrue(text(of: "auto-design-stress-result").contains("容許值的 93%"), text(of: "auto-design-stress-result"))
         XCTAssertTrue(text(of: "auto-design-members-result").contains("22 支"), text(of: "auto-design-members-result"))
         try audit(scrollArea: "auto-design-form")
@@ -259,8 +271,9 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()
         field.typeText("100")
-        // 沒有按「完成」就直接開始：欄位先提交，橋照畫面上的 100 cm² 蓋。
+        // 沒有按「完成」就直接開始：欄位先提交，橋照畫面上的 100 cm² 蓋。過程不看完，直接跳到結果。
         element("auto-design-run").tap()
+        skipProcess()
         assertExists("auto-design-pass")
         // 斷面加倍，載重跟著加倍，應力的比例不變。
         XCTAssertTrue(text(of: "auto-design-stress-result").contains("容許值的 93%"), text(of: "auto-design-stress-result"))
@@ -287,6 +300,7 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         element("auto-design-preset").tap()
         app.buttons["6 × 3 格"].firstMatch.tap()
         element("auto-design-run").tap()
+        skipProcess()
         assertExists("auto-design-fail")
         XCTAssertFalse(element("auto-design-pass").exists)
         XCTAssertTrue(element("auto-design-fail").label.contains("沒有通過檢查"), element("auto-design-fail").label)

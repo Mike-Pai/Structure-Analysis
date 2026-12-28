@@ -469,10 +469,12 @@ struct ModelDrawing: View {
     let model: StructureModel
     var options = RenderOptions(showsGrid: false, isThumbnail: true)
     var padding = 13.0
+    /// 取景的範圍；`nil` 時用模型自己的範圍。幾張圖要對齊（例如同一座橋蓋到一半和蓋好）時指定同一個範圍。
+    var frame: ModelBounds?
 
     var body: some View {
         Canvas { context, size in
-            guard let bounds = model.bounds else { return }
+            guard let bounds = frame ?? model.bounds else { return }
             var viewport = CanvasViewport()
             viewport.size = size
             viewport.fit(bounds, padding: CGSize(width: padding, height: padding), scaleLimits: 0.0001...100_000)

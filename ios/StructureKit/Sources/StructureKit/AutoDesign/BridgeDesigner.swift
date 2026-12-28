@@ -35,22 +35,49 @@ public struct BridgeCheck: Sendable, Hashable {
     public var passed: Bool { status == .pass }
 }
 
+/// 蓋橋過程的一步：放了哪一根，放完之後橋變成什麼狀態。
+public struct BridgeStep: Sendable, Hashable {
+    /// 這一步放的候選桿件的編號。
+    public let member: Int
+    /// 放完之後的機構數；0 代表穩定。
+    public let mechanisms: Int
+    /// 放完之後的應力與撓度；橋還不穩定、算不出來時為 `nil`。
+    public let evaluation: BridgeEvaluation?
+
+    /// 建立一步的紀錄。
+    public init(member: Int, mechanisms: Int, evaluation: BridgeEvaluation?) {
+        self.member = member
+        self.mechanisms = mechanisms
+        self.evaluation = evaluation
+    }
+
+    /// 放完這一步之後橋的狀態：`pass`、`overStressed`、`overDeflected`，或還算不出內力的 `unstable`。
+    public var status: BridgeStatus {
+        guard let evaluation else { return .unstable }
+        if evaluation.passes { return .pass }
+        return evaluation.utilization > 1 + BridgeModelScale.passTolerance ? .overStressed : .overDeflected
+    }
+}
+
 /// 自動蓋橋的結果。
 public struct BridgeDesign: Sendable, Hashable {
     /// 蓋橋的條件。
     public let request: BridgeDesignRequest
     /// 蓋出來的橋（實際單位），可以直接交給編輯器。
     public let model: StructureModel
-    /// 放的順序（候選桿件的編號）。
-    public let placed: [Int]
+    /// 蓋的過程：依放的順序，每放一根記一步。
+    public let steps: [BridgeStep]
     /// 用 App 自己的分析再檢查一次的結果。
     public let check: BridgeCheck
 
+    /// 放的順序（候選桿件的編號）。
+    public var placed: [Int] { steps.map(\.member) }
+
     /// 建立結果。`check` 應該是 ``BridgeDesigner/check(_:request:)`` 對 `model` 算出來的。
-    public init(request: BridgeDesignRequest, model: StructureModel, placed: [Int], check: BridgeCheck) {
+    public init(request: BridgeDesignRequest, model: StructureModel, steps: [BridgeStep], check: BridgeCheck) {
         self.request = request
         self.model = model
-        self.placed = placed
+        self.steps = steps
         self.check = check
     }
 }
@@ -64,15 +91,11 @@ public enum BridgeDesigner {
     /// - Parameters:
     ///   - request: 條件（實際單位）。
     ///   - policy: 決定下一根放哪裡的模型。
-    ///   - progress: 每放一根呼叫一次，參數是已經放了幾根。
     /// - Throws: ``BridgeDesignError``。
-    public static func design(
-        _ request: BridgeDesignRequest,
-        policy: some BridgePolicy,
-        progress: ((Int) -> Void)? = nil
-    ) throws(BridgeDesignError) -> BridgeDesign {
+    public static func design(_ request: BridgeDesignRequest, policy: some BridgePolicy) throws(BridgeDesignError) -> BridgeDesign {
         guard request.isValid else { throw .invalidRequest }
         var environment = BridgeEnvironment(request: request)
+        var steps: [BridgeStep] = []
         while !environment.isFinished {
             let observation = environment.observation
             let scores: [Float]
@@ -84,10 +107,10 @@ public enum BridgeDesigner {
             guard scores.count == environment.grid.candidates.count, scores.allSatisfy(\.isFinite) else { throw .invalidScores }
             guard let choice = best(scores, legal: observation.legal) else { break }
             environment.place(choice)
-            progress?(environment.placed.count)
+            steps.append(BridgeStep(member: choice, mechanisms: environment.mechanisms, evaluation: environment.evaluation))
         }
         let model = environment.model
-        return BridgeDesign(request: request, model: model, placed: environment.placed, check: check(model, request: request))
+        return BridgeDesign(request: request, model: model, steps: steps, check: check(model, request: request))
     }
 
     /// 合法的桿件裡分數最高的那一根；同分取編號小的。沒有合法的桿件時回傳 `nil`。

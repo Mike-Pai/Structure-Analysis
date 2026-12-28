@@ -109,16 +109,16 @@ struct AutoDesignModelTests {
         #expect(other.check.passed)
     }
 
-    @Test @MainActor func 在背景蓋橋並回報進度() async throws {
+    @Test @MainActor func 在背景蓋橋() async throws {
         let preset = try #require(BridgePreset.preset(id: "A"))
-        let outcome = await AutoDesignRunner.run(BridgeDesignRequest(preset: preset)) { _ in }
+        let outcome = await AutoDesignRunner.run(BridgeDesignRequest(preset: preset))
         let design = try outcome.get()
         #expect(design.check.passed)
         #expect(AutoDesignText.modelName(design).contains("4 × 2"))
         #expect(!AutoDesignText.modelName(design).contains("未通過"))
 
         // 條件無效時回報失敗，不會當掉。
-        let invalid = await AutoDesignRunner.run(BridgeDesignRequest(preset: preset, area: 0)) { _ in }
+        let invalid = await AutoDesignRunner.run(BridgeDesignRequest(preset: preset, area: 0))
         #expect(throws: AutoDesignRunner.Failure.designFailed) { try invalid.get() }
     }
 
@@ -126,10 +126,93 @@ struct AutoDesignModelTests {
         let preset = try #require(BridgePreset.preset(id: "A"))
         let request = BridgeDesignRequest(preset: preset)
         let empty = BridgeEnvironment(request: request).model
-        let design = BridgeDesign(request: request, model: empty, placed: [], check: BridgeDesigner.check(empty, request: request))
+        let design = BridgeDesign(request: request, model: empty, steps: [], check: BridgeDesigner.check(empty, request: request))
         #expect(!design.check.passed)
         #expect(AutoDesignText.modelName(design).contains("未通過檢查"))
         #expect(!AutoDesignText.reason(design.check.status).isEmpty)
         #expect(AutoDesignText.outline(request).nodes.count == preset.grid.nodeCount)
+    }
+
+    /// 播放過程用的圖：格點上所有的位置都在，桿件照放的順序編號，圖的範圍不會跟著桿件變。
+    @Test @MainActor func 過程的圖照放的順序加上桿件() throws {
+        let preset = try #require(BridgePreset.preset(id: "A"))
+        let request = BridgeDesignRequest(preset: preset)
+        let design = try BridgeDesigner.design(request, policy: try CoreMLBridgePolicy())
+        let empty = AutoDesignText.outline(request)
+        #expect(empty.members.isEmpty && empty.supports.count == 2 && empty.loads.count == preset.columns - 2)
+
+        let partial = AutoDesignText.outline(request, placed: design.placed.prefix(5))
+        #expect(partial.nodes == empty.nodes && partial.bounds == empty.bounds)
+        #expect(partial.members.map(\.id) == [1, 2, 3, 4, 5])
+        let fifth = preset.grid.candidates[design.placed[4]]
+        #expect(partial.members[4].start == fifth.start + 1 && partial.members[4].end == fifth.end + 1)
+
+        // 全部放完之後，桿件和成品是同樣那幾支（成品只留有用到的節點，編號不同，所以比座標）。
+        func segments(_ model: StructureModel) -> Set<[Double]> {
+            Set(
+                model.members.compactMap { member -> [Double]? in
+                    guard let a = model.node(id: member.start), let b = model.node(id: member.end) else { return nil }
+                    return [a.x, a.y, b.x, b.y]
+                })
+        }
+        let full = AutoDesignText.outline(request, placed: design.placed)
+        #expect(segments(full) == segments(design.model) && full.members.count == design.check.memberCount)
+
+        // 每一步的狀態都有文字；最後一步是合格，和前面的不同。
+        let states = design.steps.map(AutoDesignText.state)
+        #expect(states.allSatisfy { !$0.isEmpty })
+        #expect(states.dropLast().allSatisfy { $0 != states.last })
+    }
+
+    /// 算好之後照順序一支一支播放，播完才算蓋好。
+    @Test @MainActor func 過程一支一支播放到結果() async throws {
+        let preset = try #require(BridgePreset.preset(id: "A"))
+        let session = AutoDesignSession(playbackScale: 0.02)
+        session.run(BridgeDesignRequest(preset: preset))
+        #expect(session.isBusy && session.design == nil)
+        var seen: [Int] = []
+        for _ in 0..<5000 where session.isBusy {
+            if case .playing(let design, let shown) = session.phase {
+                #expect(design.steps.count == 22)
+                if seen.last != shown { seen.append(shown) }
+            }
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        let design = try #require(session.design)
+        #expect(design.check.passed && !session.isBusy)
+        // 從 0 支開始，一次多一支，中間可能有幾步沒被這個迴圈看到，但不會倒退。
+        #expect(seen.first == 0 && seen == seen.sorted() && seen.count > 5)
+        #expect(AutoDesignSession.interval(for: 22) == .seconds(0.2))
+        #expect(AutoDesignSession.interval(for: 93) < .seconds(0.1))
+    }
+
+    /// 播放到一半可以跳過；也可以完全不播放。改了條件（重設）之後，播到一半的那一次不會再冒出來。
+    @Test @MainActor func 過程可以跳過() async throws {
+        let request = BridgeDesignRequest(preset: try #require(BridgePreset.preset(id: "A")))
+        func waitUntil(_ condition: () -> Bool) async throws {
+            for _ in 0..<5000 where !condition() { try await Task.sleep(for: .milliseconds(1)) }
+            #expect(condition())
+        }
+
+        let session = AutoDesignSession()
+        session.run(request)
+        try await waitUntil { if case .playing = session.phase { true } else { false } }
+        #expect(session.design == nil)
+        session.skip()
+        #expect(session.design?.check.passed == true && !session.isBusy)
+
+        session.run(request)
+        try await waitUntil { if case .playing = session.phase { true } else { false } }
+        session.reset()
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(session.phase == .idle)
+
+        session.run(request, showsProcess: false)
+        var played = false
+        for _ in 0..<5000 where session.isBusy {
+            if case .playing = session.phase { played = true }
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        #expect(!played && session.design?.check.passed == true)
     }
 }

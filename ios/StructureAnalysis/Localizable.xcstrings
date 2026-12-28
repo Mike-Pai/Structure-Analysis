@@ -226,6 +226,16 @@
         }
       }
     },
+    "AI 正在算…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI is working…"
+          }
+        }
+      }
+    },
     "AI 沒有在這種格點上訓練過，只在訓練完之後考過一次，那一次蓋出來的橋合格。": {
       "localizations": {
         "en": {
@@ -810,6 +820,16 @@
         }
       }
     },
+    "合格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passes"
+          }
+        }
+      }
+    },
     "名稱": {
       "localizations": {
         "en": {
@@ -1190,22 +1210,22 @@
         }
       }
     },
+    "已放 %lld／%lld 支": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld members placed"
+          }
+        }
+      }
+    },
     "已移除節點 %lld 的支承": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Removed the support from node %lld"
-          }
-        }
-      }
-    },
-    "已經放了 %lld 支桿件…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Placed %lld members…"
           }
         }
       }
@@ -1340,6 +1360,16 @@
         }
       }
     },
+    "應力是容許值的 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stress at %@ of allowable"
+          }
+        }
+      }
+    },
     "懸臂梁": {
       "localizations": {
         "en": {
@@ -1416,6 +1446,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy All Results"
+          }
+        }
+      }
+    },
+    "撓度是限制的 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflection at %@ of limit"
           }
         }
       }
@@ -2340,6 +2380,16 @@
         }
       }
     },
+    "直接看結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip to Result"
+          }
+        }
+      }
+    },
     "移動或刪除其中一個。": {
       "localizations": {
         "en": {
@@ -3126,6 +3176,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a Model"
+          }
+        }
+      }
+    },
+    "還不穩定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not stable yet"
           }
         }
       }
