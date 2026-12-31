@@ -4,6 +4,10 @@ import Testing
 
 @testable import StructureAnalysis
 
+/// 目前語言下，沒通過檢查的橋名稱裡多出來的那一段（中文是「（未通過檢查）」）。
+/// 用空的名稱套進同一句翻譯取得，測試在英文環境也成立。
+private var failedCheckMark: String { String(localized: "\("")（未通過檢查）") }
+
 /// `fixtures/auto_design.json` 裡這個測試用到的部分：PyTorch 原本的網路在八種格點上的輸出。
 /// 檔案由 `tools/rl_export/make_reference.py` 產生。
 private struct PolicyFixture: Decodable {
@@ -115,7 +119,7 @@ struct AutoDesignModelTests {
         let design = try outcome.get()
         #expect(design.check.passed)
         #expect(AutoDesignText.modelName(design).contains("4 × 2"))
-        #expect(!AutoDesignText.modelName(design).contains("未通過"))
+        #expect(!AutoDesignText.modelName(design).contains(failedCheckMark))
 
         // 條件無效時回報失敗，不會當掉。
         let invalid = await AutoDesignRunner.run(BridgeDesignRequest(preset: preset, area: 0))
@@ -128,7 +132,7 @@ struct AutoDesignModelTests {
         let empty = BridgeEnvironment(request: request).model
         let design = BridgeDesign(request: request, model: empty, steps: [], check: BridgeDesigner.check(empty, request: request))
         #expect(!design.check.passed)
-        #expect(AutoDesignText.modelName(design).contains("未通過檢查"))
+        #expect(AutoDesignText.modelName(design).contains(failedCheckMark))
         #expect(!AutoDesignText.reason(design.check.status).isEmpty)
         #expect(AutoDesignText.outline(request).nodes.count == preset.grid.nodeCount)
     }
