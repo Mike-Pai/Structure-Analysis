@@ -264,11 +264,27 @@ nonisolated final class StructureAnalysisUITests: XCTestCase {
         XCTAssertFalse(element("canvas-member-23").exists)
     }
 
+    /// 把表單裡的一列捲到按得到的位置。iPad 的視窗比較矮，下面的列一開始不在畫面上，也找不到。
+    /// 本來就按得到的話不捲（iPhone）；每次往上拖半個表單的高度，停住再放開，不靠慣性，捲多少是固定的。
+    @MainActor private func reveal(_ target: XCUIElement, in scrollArea: String, file: StaticString = #filePath, line: UInt = #line) {
+        assertExists(scrollArea, file: file, line: line)
+        let area = element(scrollArea)
+        var drags = 0
+        while !(target.exists && target.isHittable), drags < 6 {
+            let from = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+            let to = area.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.3)
+            drags += 1
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 10) && target.isHittable, "捲了還是按不到 \(target)", file: file, line: line)
+    }
+
     @MainActor func test自動蓋橋會用還在輸入的數值() {
         launch()
         element("library-empty-auto-design").tap()
         let field = app.textFields["auto-design-area"]
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        // iPad 上「斷面積 A」要往下捲才看得到。
+        reveal(field, in: "auto-design-form")
         field.tap()
         field.typeText("100")
         // 沒有按「完成」就直接開始：欄位先提交，橋照畫面上的 100 cm² 蓋。過程不看完，直接跳到結果。
