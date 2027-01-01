@@ -140,7 +140,8 @@ struct ResultsOutputTests {
     func 結果文字不含浮點雜訊(example: Example) throws {
         let text = ResultsText(model: example.model, result: try Analysis.solve(example.model)).tabSeparated(name: "測試")
         #expect(!text.contains("×10⁻¹") && !text.contains("−0\t"), "\(text)")
-        #expect(text.contains("支承反力"))
+        // 標題跟著介面語言走（英文是 Support Reactions），所以和目前語言的翻譯比。
+        #expect(text.contains(String(localized: "支承反力")))
     }
 
     @Test func 可以輸出分享用的結果圖片() throws {
